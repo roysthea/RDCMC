@@ -1,10 +1,9 @@
 {
-  "version": "1.0.1",
-  "released": "2026-12-25",
-  "changelog": [
-    "Tes notifikasi pembaruan otomatis dari repo RDCMC",
-    "Header member & saldo + halaman Semua Toko terbaru"
-  ],
-  "download_url": "https://github.com/roysthea/RDCMC/raw/main/RDCMC.zip"
-
+"version": "1.0.1",
+"released": "2026-12-25",
+"changelog": [
+"Tes notifikasi pembaruan otomatis dari repo RDCMC",
+"Header member & saldo + halaman Semua Toko terbaru"
+],
+"download_url": "https://github.com/roysthea/RDCMC/raw/main/RDCMC.zip"
 }
