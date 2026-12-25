@@ -1,0 +1,89 @@
+<?php
+$selCat = strtolower(trim($_GET['toko'] ?? ($_GET['cat'] ?? 'all')));
+$shopProds = ($selCat !== 'all')
+    ? array_values(array_filter($products, function ($p) use ($selCat) {
+        return strtolower(trim($p['category'] ?? '')) === $selCat;
+    }))
+    : $products;
+
+$catCounts = [];
+foreach ($products as $pr) {
+    $cSlug = strtolower(trim($pr['category'] ?? ''));
+    $catCounts[$cSlug] = ($catCounts[$cSlug] ?? 0) + 1;
+}
+?>
+<section class="mp-app-card">
+  <div class="mp-card-head">
+    <div>
+      <h2 style="margin:0; font-size:18px;">Semua Kategori Produk</h2>
+      <p style="margin:2px 0 0; font-size:12px; opacity:.75;">Pilih kategori digital (Pulsa, Data) atau produk fisik (Ongkir &amp; COD)</p>
+    </div>
+    <a href="<?= page_url('home') ?>" class="mp-pill-action">Beranda &rarr;</a>
+  </div>
+
+  <div class="mp-cat-grid" style="margin-top:12px;">
+    <a class="mp-cat-tile <?= $selCat === 'all' ? 'active' : '' ?>" href="index.php?toko=all" style="text-decoration:none; color:inherit;">
+      <?= $catIcons['all'] ?? '' ?>
+      <span>Semua</span>
+      <span style="font-size:10px;opacity:.65;"><?= count($products) ?> item</span>
+    </a>
+    <?php foreach ($categories as $c):
+      $slug = strtolower(trim($c['slug'] ?? ''));
+      $icon = $catIcons[$slug] ?? ($catIcons['all'] ?? '');
+      if ($slug === 'pulsa') {
+          $catUrl = 'index.php?page=pulsa';
+      } elseif ($slug === 'data') {
+          $catUrl = 'index.php?page=data';
+      } elseif (!empty($c['is_physical'])) {
+          $catUrl = 'index.php?page=fisik&cat=' . urlencode($slug);
+      } else {
+          $catUrl = 'index.php?toko=' . urlencode($slug);
+      }
+      $cnt = $catCounts[$slug] ?? 0;
+    ?>
+      <a class="mp-cat-tile <?= $selCat === $slug ? 'active' : '' ?>" href="<?= $catUrl ?>" style="text-decoration:none; color:inherit;">
+        <?= $icon ?>
+        <span><?= htmlspecialchars($c['name']) ?></span>
+        <span style="font-size:10px;opacity:.65;"><?= $cnt ?> item<?= !empty($c['is_physical']) ? ' &bull; COD' : '' ?></span>
+      </a>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="mp-app-card">
+  <div class="mp-card-head">
+    <h2 style="margin:0; font-size:16px;">
+      <?= $selCat === 'all' ? 'Semua Produk' : 'Kategori: ' . htmlspecialchars(ucfirst($selCat)) ?>
+    </h2>
+    <span style="font-size:12px; opacity:.7;"><?= count($shopProds) ?> produk</span>
+  </div>
+  <div class="mp-prod-grid">
+    <?php if (empty($shopProds)): ?>
+      <div style="grid-column:1/-1; font-size:13px; color:#71717a;">Belum ada produk di kategori ini.</div>
+    <?php else: ?>
+      <?php foreach ($shopProds as $p):
+        $pCat = strtolower(trim($p['category'] ?? ''));
+        if ($pCat === 'pulsa') {
+            $prodUrl = 'index.php?page=pulsa';
+        } elseif ($pCat === 'data') {
+            $prodUrl = 'index.php?page=data';
+        } elseif (!empty($p['is_physical'])) {
+            $prodUrl = 'index.php?page=fisik&pick=' . urlencode($p['code']);
+        } else {
+            $prodUrl = 'index.php?page=home&pick=' . urlencode($p['code']);
+        }
+      ?>
+        <div class="mp-prod-card" onclick="location.href='<?= $prodUrl ?>'">
+          <div style="font-weight:700; font-size:13px;"><?= htmlspecialchars($p['name']) ?></div>
+          <div style="font-size:11px; color:#a1a1aa; margin:4px 0;">
+            <?= !empty($p['is_physical']) ? 'Fisik (' . (int)$p['weight_gram'] . 'g) &bull; COD' : 'Digital' ?>
+          </div>
+          <div style="font-weight:800; color:#fbbf24;">
+            Rp<?= number_format((int)$p['price_idr'], 0, ',', '.') ?>
+            <span style="font-size:10px;color:#d4d4d8;">($<?= number_format((float)$p['price_usd'], 2) ?>)</span>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    <?php endif; ?>
+  </div>
+</section>

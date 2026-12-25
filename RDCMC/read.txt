@@ -1,0 +1,44 @@
+ROYSTHEA77 CMS v2 (Struktur htdocs)
+===================================
+
+Struktur folder & file:
+- admin/
+  - index.php        : Panel admin (order, produk, kategori, blog, member, pengaturan)
+- user/
+  - index.php        : Halaman login member
+  - reg.php          : Halaman daftar member baru
+  - logout.php       : Keluar sesi login
+  - dashboard.php    : Riwayat transaksi, SN/Token PLN & Resi
+- toko/
+  - index.php        : Semua kategori produk
+  - pulsa.php        : Halaman Pulsa (deteksi provider, riwayat nomor, grid nominal)
+  - data.php         : Halaman Paket Data
+  - fisik.php         : Halaman Produk Fisik (kurir, ongkir, gratis ongkir, COD)
+- blog/
+  - index.php        : Daftar & baca artikel blog
+  - dashboard.php    : Manajemen artikel blog (Admin)
+  - widget_home.php  : Widget artikel terbaru di beranda
+- api/
+  - index.php        : Endpoint utama checkout/order (POST)
+  - api-iak.php      : Integrasi IAK Prepaid API (sandbox/production)
+  - api-tripay.php   : Integrasi Tripay Payment Gateway IDR (sandbox/production)
+  - api-paypal.php   : Integrasi PayPal REST API v2 USD (sandbox/live)
+- asset/
+  - style.css        : CSS utama
+  - extra.css        : CSS pendukung (Pulsa/Data/Fisik & modal Konfirmasi Pembayaran)
+  - app.js           : Script interaktif checkout, deteksi provider, konfirmasi bayar
+  - icons/           : Ikon SVG/PNG kategori & provider
+- inc/
+  - header.php       : <head>, stylesheet & pembuka <body>
+  - topbar.php       : Search bar & tombol aksi atas
+  - main.php         : Banner, ticker, navigasi & router halaman utama
+  - footer.php       : Bottom dock, modal Konfirmasi Pembayaran, footer & script
+- index.php          : Entry point utama
+- install.php        : Installer database MySQL & generator config.php
+- read.txt           : Dokumentasi singkat struktur & instalasi
+
+Langkah instalasi:
+1. Upload seluruh isi folder ke dalam htdocs hosting (izin file 0644, folder 0755).
+2. Buka https://domain-anda/install.php dan isi koneksi MySQL + akun Admin.
+3. Hapus install.php setelah instalasi selesai.
+4. Atur kredensial IAK, Tripay, PayPal REST API, ongkir multi-kurir, dan COD di config.php atau Admin > Pengaturan.
