@@ -3,64 +3,61 @@ $hdrLoggedIn = !empty($_SESSION['user_id']);
 $hdrUserName = $hdrLoggedIn ? trim((string)($_SESSION['user_name'] ?? 'Member')) : 'Pengunjung';
 $hdrUserRole = $hdrLoggedIn ? ucfirst((string)($_SESSION['user_role'] ?? 'Member')) : '';
 $hdrSaldoIdr = 0;
-
 if ($hdrLoggedIn && isset($pdo)) {
-    try {
-        $stSaldo = $pdo->prepare("SELECT balance_idr FROM users WHERE id = ? LIMIT 1");
-        $stSaldo->execute([(int)$_SESSION['user_id']]);
-        $rowSaldo = $stSaldo->fetch();
-        if ($rowSaldo && isset($rowSaldo['balance_idr'])) {
-            $hdrSaldoIdr = max(0, (int)$rowSaldo['balance_idr']);
-        }
-    } catch (Throwable $e) {
-        $hdrSaldoIdr = 0;
-    }
+try {
+$stSaldo = $pdo->prepare("SELECT balance_idr FROM users WHERE id = ? LIMIT 1");
+$stSaldo->execute([(int)$_SESSION['user_id']]);
+$rowSaldo = $stSaldo->fetch();
+if ($rowSaldo && isset($rowSaldo['balance_idr'])) {
+$hdrSaldoIdr = max(0, (int)$rowSaldo['balance_idr']);
+}
+} catch (Throwable $e) {
+$hdrSaldoIdr = 0;
+}
 }
 $hdrSaldoFmt = 'Rp ' . number_format($hdrSaldoIdr, 0, ',', '.');
 ?>
 <header class="header-navigation" id="header">
-  <div class="rd-hdr-inner">
-    <div class="rd-hdr-top">
-      <a class="rd-hdr-logo" href="<?= page_url('home') ?>" title="<?= htmlspecialchars($siteTitle, ENT_QUOTES, 'UTF-8') ?>">
+<div class="rd-hdr-inner">
+<div class="rd-hdr-top">
+<a class="rd-hdr-logo" href="<?= page_url('home') ?>" title="<?= htmlspecialchars($siteTitle, ENT_QUOTES, 'UTF-8') ?>">
 <img src="asset/icons/rd.png" alt="RD" width="22" height="22" style="width:22px;height:22px;object-fit:contain;border-radius:999px;display:block;"/>
-        <span class="rd-hdr-brand">ROYSTHEA<b>77</b></span>
-      </a>
-
-      <a class="rd-hdr-scan" href="<?= function_exists('toko_url') ? toko_url('all') : page_url('home') ?>" aria-label="Scan QR" title="Scan QR">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-          <rect x="7" y="7" width="4" height="4" rx="0.5"/>
-          <rect x="13" y="7" width="4" height="4" rx="0.5"/>
-          <rect x="7" y="13" width="4" height="4" rx="0.5"/>
-          <path d="M13 13h4v4h-4"/>
-        </svg>
-        <span>Scan</span>
-      </a>
-    </div>
-
-    <div class="rd-hdr-member">
-      <?php if ($hdrLoggedIn): ?>
-        <div class="rd-hdr-user">
-          <span aria-hidden="true">👤</span>
-          <span><?= htmlspecialchars($hdrUserRole . ' • ' . $hdrUserName, ENT_QUOTES, 'UTF-8') ?></span>
-        </div>
-        <div class="rd-hdr-balance">
-          <strong id="rdSaldoVal" data-raw="<?= htmlspecialchars($hdrSaldoFmt, ENT_QUOTES, 'UTF-8') ?>" data-hidden="0"><?= htmlspecialchars($hdrSaldoFmt, ENT_QUOTES, 'UTF-8') ?></strong>
-          <button type="button" class="rd-hdr-eye" aria-label="Sembunyikan/tampilkan saldo" onclick="var el=document.getElementById('rdSaldoVal');var h=el.dataset.hidden==='1';el.textContent=h?el.dataset.raw:'Rp ••••••';el.dataset.hidden=h?'0':'1';">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </button>
-        </div>
-      <?php else: ?>
-        <div class="rd-hdr-user">Halo, Pengunjung</div>
-        <div class="rd-hdr-auth">
-          <a href="<?= page_url('login') ?>">Masuk</a> &middot; <a href="<?= page_url('reg') ?>">Daftar</a>
-        </div>
-      <?php endif; ?>
-    </div>
-  </div>
+<span class="rd-hdr-brand">ROYSTHEA<b>77</b></span>
+</a>
+<a class="rd-hdr-scan" href="<?= function_exists('toko_url') ? toko_url('all') : page_url('home') ?>" aria-label="Scan QR" title="Scan QR">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+<rect x="7" y="7" width="4" height="4" rx="0.5"/>
+<rect x="13" y="7" width="4" height="4" rx="0.5"/>
+<rect x="7" y="13" width="4" height="4" rx="0.5"/>
+<path d="M13 13h4v4h-4"/>
+</svg>
+<span>Scan</span>
+</a>
+</div>
+<div class="rd-hdr-member">
+<?php if ($hdrLoggedIn): ?>
+<div class="rd-hdr-user">
+<span aria-hidden="true">👤</span>
+<span><?= htmlspecialchars($hdrUserRole . ' • ' . $hdrUserName, ENT_QUOTES, 'UTF-8') ?></span>
+</div>
+<div class="rd-hdr-balance">
+<strong id="rdSaldoVal" data-raw="<?= htmlspecialchars($hdrSaldoFmt, ENT_QUOTES, 'UTF-8') ?>" data-hidden="0"><?= htmlspecialchars($hdrSaldoFmt, ENT_QUOTES, 'UTF-8') ?></strong>
+<button type="button" class="rd-hdr-eye" aria-label="Sembunyikan/tampilkan saldo" onclick="var el=document.getElementById('rdSaldoVal');var h=el.dataset.hidden==='1';el.textContent=h?el.dataset.raw:'Rp ••••••';el.dataset.hidden=h?'0':'1';">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+<circle cx="12" cy="12" r="3"/>
+</svg>
+</button>
+</div>
+<?php else: ?>
+<div class="rd-hdr-user">Halo, Pengunjung</div>
+<div class="rd-hdr-auth">
+<a href="<?= page_url('login') ?>">Masuk</a> &middot; <a href="<?= page_url('reg') ?>">Daftar</a>
+</div>
+<?php endif; ?>
+</div>
+</div>
 </header>
 <?php
 // Ambil artikel blog acak untuk pita ungu (header-dasi)
