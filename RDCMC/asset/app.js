@@ -332,162 +332,147 @@ const lbl = document.getElementById('gpProviderName');
 if (!inp || !badge) return;
 const op = detectOperator(inp.value);
 if (op) {
-    badge.style.display = 'flex';
-    badge.textContent = op.badge;
-    badge.style.color = op.color;
-    if (lbl) lbl.textContent = op.name;
-  } else {
-    badge.style.display = 'none';
-    if (lbl) lbl.textContent = 'Nomor Tujuan';
-  }
+badge.style.display = 'flex';
+badge.textContent = op.badge;
+badge.style.color = op.color;
+if (lbl) lbl.textContent = op.name;
+} else {
+badge.style.display = 'none';
+if (lbl) lbl.textContent = 'Nomor Tujuan';
 }
-
+}
 function openConfirmForProduct(code, displayVal, displayDays) {
-  const prod = (CATALOG || []).find(p => p.code === code);
-  if (!prod) return;
-  selectedProduct = prod;
-  confirmMeta = { label: displayVal || prod.name, validity: displayDays || '' };
-  const target = (document.getElementById('custTarget')?.value || '').trim();
-  if (!target) {
-    alert('Silakan isi nomor tujuan terlebih dahulu.');
-    document.getElementById('custTarget')?.focus();
-    return;
-  }
-  // Default ke Tripay (IDR) bila tersedia untuk halaman pulsa agar cocok dengan tampilan Rp
-  const cfg = window.STORE_CFG || {};
-  if (cfg.tripayEnabled && selectedPayment === 'COD') {
-    setPaymentMethod('TRIPAY_IDR');
-  } else {
-    updateConfirmModal();
-  }
-  openConfirmModal();
+const prod = (CATALOG || []).find(p => p.code === code);
+if (!prod) return;
+selectedProduct = prod;
+confirmMeta = { label: displayVal || prod.name, validity: displayDays || '' };
+const target = (document.getElementById('custTarget')?.value || '').trim();
+if (!target) {
+alert('Silakan isi nomor tujuan terlebih dahulu.');
+document.getElementById('custTarget')?.focus();
+return;
 }
-
+// Default ke Tripay (IDR) bila tersedia untuk halaman pulsa agar cocok dengan tampilan Rp
+const cfg = window.STORE_CFG || {};
+if (cfg.tripayEnabled && selectedPayment === 'COD') {
+setPaymentMethod('TRIPAY_IDR');
+} else {
+updateConfirmModal();
+}
+openConfirmModal();
+}
 function openConfirmModal() {
-  const modal = document.getElementById('confirmPayModal');
-  if (!modal) return;
-  updateConfirmModal();
-  modal.classList.add('open');
+const modal = document.getElementById('confirmPayModal');
+if (!modal) return;
+updateConfirmModal();
+modal.classList.add('open');
 }
-
 function closeConfirmModal() {
-  const modal = document.getElementById('confirmPayModal');
-  if (modal) modal.classList.remove('open');
+const modal = document.getElementById('confirmPayModal');
+if (modal) modal.classList.remove('open');
 }
-
 function updateConfirmModal() {
-  if (!selectedProduct) return;
-  const target = (document.getElementById('custTarget')?.value || '').trim();
-  const isPhys = Number(selectedProduct.is_physical) === 1;
-  const op = isPhys ? null : detectOperator(target);
-  const ship = calcShipping(selectedProduct);
-  const codFee = getCodFee(selectedProduct, selectedPayment);
-  const baseIdr = Number(selectedProduct.price_idr) || 0;
-  const baseUsd = Number(selectedProduct.price_usd) || 0;
-  const totalIdr = baseIdr + ship.idr + codFee.idr;
-  const totalUsd = baseUsd + ship.usd + codFee.usd;
-
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('cfmTarget', isPhys ? (target || '-') : formatPhonePlus62(target));
-  set('cfmProvider', isPhys ? 'Produk Fisik' : (op ? op.name : 'Operator'));
-  set('cfmProdLabel', isPhys ? 'Produk' : 'Jumlah pulsa / paket');
-  set('cfmProd', confirmMeta.label || selectedProduct.name);
-  set('cfmValidity', isPhys ? `${Number(selectedProduct.weight_gram) || 0} gram` : (confirmMeta.validity || 'Instan'));
-
-  const courierRow = document.getElementById('cfmCourierRow');
-  if (courierRow) {
-    courierRow.style.display = isPhys ? 'flex' : 'none';
-    if (isPhys && ship.courier) set('cfmCourier', ship.courier.name);
-  }
-
-  const shipRow = document.getElementById('cfmShipRow');
-  if (shipRow) {
-    shipRow.style.display = isPhys ? 'flex' : 'none';
-    set('cfmShip', ship.free ? 'Gratis Ongkir' : `Rp${ship.idr.toLocaleString('id-ID')} ($${ship.usd.toFixed(2)})`);
-  }
-
-  const codRow = document.getElementById('cfmCodFeeRow');
-  if (codRow) {
-    const showCod = codFee.idr > 0 || codFee.usd > 0;
-    codRow.style.display = showCod ? 'flex' : 'none';
-    if (showCod) set('cfmCodFee', `Rp${codFee.idr.toLocaleString('id-ID')} ($${codFee.usd.toFixed(2)})`);
-  }
-
-  const cfmCodBtn = document.getElementById('cfmCodBtn');
-  if (cfmCodBtn) {
-    cfmCodBtn.style.display = (isPhys && window.STORE_CFG && window.STORE_CFG.codEnabled) ? 'inline-flex' : 'none';
-  }
-
-  const isUsd = selectedPayment === 'PAYPAL_USD';
-  set('cfmBasePrice', isUsd ? `$${baseUsd.toFixed(2)} USD` : `Rp${baseIdr.toLocaleString('id-ID')}`);
-  const totStr = isUsd ? `$${totalUsd.toFixed(2)} USD` : `Rp${totalIdr.toLocaleString('id-ID')}`;
-  set('cfmTotal', totStr);
-  const btnTot = document.getElementById('cfmBtnTotal');
-  if (btnTot) btnTot.innerHTML = `${totStr} &#10148;`;
-
-  document.querySelectorAll('.cfm-pay-opt').forEach(b => {
-    b.classList.toggle('active', b.dataset.method === selectedPayment);
-  });
+if (!selectedProduct) return;
+const target = (document.getElementById('custTarget')?.value || '').trim();
+const isPhys = Number(selectedProduct.is_physical) === 1;
+const op = isPhys ? null : detectOperator(target);
+const ship = calcShipping(selectedProduct);
+const codFee = getCodFee(selectedProduct, selectedPayment);
+const baseIdr = Number(selectedProduct.price_idr) || 0;
+const baseUsd = Number(selectedProduct.price_usd) || 0;
+const totalIdr = baseIdr + ship.idr + codFee.idr;
+const totalUsd = baseUsd + ship.usd + codFee.usd;
+const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+set('cfmTarget', isPhys ? (target || '-') : formatPhonePlus62(target));
+set('cfmProvider', isPhys ? 'Produk Fisik' : (op ? op.name : 'Operator'));
+set('cfmProdLabel', isPhys ? 'Produk' : 'Jumlah pulsa / paket');
+set('cfmProd', confirmMeta.label || selectedProduct.name);
+set('cfmValidity', isPhys ? `${Number(selectedProduct.weight_gram) || 0} gram` : (confirmMeta.validity || 'Instan'));
+const courierRow = document.getElementById('cfmCourierRow');
+if (courierRow) {
+courierRow.style.display = isPhys ? 'flex' : 'none';
+if (isPhys && ship.courier) set('cfmCourier', ship.courier.name);
 }
-
+const shipRow = document.getElementById('cfmShipRow');
+if (shipRow) {
+shipRow.style.display = isPhys ? 'flex' : 'none';
+set('cfmShip', ship.free ? 'Gratis Ongkir' : `Rp${ship.idr.toLocaleString('id-ID')} ($${ship.usd.toFixed(2)})`);
+}
+const codRow = document.getElementById('cfmCodFeeRow');
+if (codRow) {
+const showCod = codFee.idr > 0 || codFee.usd > 0;
+codRow.style.display = showCod ? 'flex' : 'none';
+if (showCod) set('cfmCodFee', `Rp${codFee.idr.toLocaleString('id-ID')} ($${codFee.usd.toFixed(2)})`);
+}
+const cfmCodBtn = document.getElementById('cfmCodBtn');
+if (cfmCodBtn) {
+cfmCodBtn.style.display = (isPhys && window.STORE_CFG && window.STORE_CFG.codEnabled) ? 'inline-flex' : 'none';
+}
+const isUsd = selectedPayment === 'PAYPAL_USD';
+set('cfmBasePrice', isUsd ? `$${baseUsd.toFixed(2)} USD` : `Rp${baseIdr.toLocaleString('id-ID')}`);
+const totStr = isUsd ? `$${totalUsd.toFixed(2)} USD` : `Rp${totalIdr.toLocaleString('id-ID')}`;
+set('cfmTotal', totStr);
+const btnTot = document.getElementById('cfmBtnTotal');
+if (btnTot) btnTot.innerHTML = `${totStr} &#10148;`;
+document.querySelectorAll('.cfm-pay-opt').forEach(b => {
+b.classList.toggle('active', b.dataset.method === selectedPayment);
+});
+}
 async function confirmAndSubmitOrder() {
-  const target = (document.getElementById('custTarget')?.value || '').trim();
-  const address = (document.getElementById('shippingAddress')?.value || '').trim();
-  const courier = (document.getElementById('shippingCourier')?.value || 'REG').trim();
-  const cfg = window.STORE_CFG || {};
-  const apiUrl = (cfg.apiBaseUrl ? cfg.apiBaseUrl.replace(/\/+$/, '') + '/' : '') + 'api/index.php';
-
-  if (!selectedProduct) return alert('Silakan pilih produk terlebih dahulu.');
-  if (!target) {
-    alert('Silakan isi nomor HP / ID tujuan / nama penerima.');
-    document.getElementById('custTarget')?.focus();
-    return;
-  }
-  if (Number(selectedProduct.is_physical) === 1 && !address) {
-    closeConfirmModal();
-    alert('Alamat pengiriman wajib diisi untuk produk fisik.');
-    document.getElementById('shippingAddress')?.focus();
-    return;
-  }
-
-  const btn = document.getElementById('btnConfirmPay');
-  if (btn) btn.disabled = true;
-
-  try {
-    const res = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        product_code: selectedProduct.code,
-        target_number: target,
-        shipping_address: address,
-        shipping_courier: courier,
-        payment_method: selectedPayment
-      })
-    });
-    const data = await res.json();
-    if (!data.ok) {
-      alert(data.error || 'Gagal membuat pesanan.');
-      return;
-    }
-    if (Number(selectedProduct.is_physical) !== 1) {
-      const op = detectOperator(target);
-      saveRecentNumber(target, op ? op.name : '');
-    }
-    closeConfirmModal();
-    if (data.payment_method === 'COD') {
-      const feeTxt = Number(data.cod_fee_idr) > 0 ? ` | Biaya COD: Rp ${Number(data.cod_fee_idr).toLocaleString('id-ID')}` : '';
-      alert('Pesanan COD tercatat! Ref: ' + data.ref_id + ' | Kurir: ' + (data.shipping_courier || '-') + ' | Ongkir: Rp ' + Number(data.shipping_fee_idr).toLocaleString('id-ID') + feeTxt + ' | Total: Rp ' + Number(data.amount_idr).toLocaleString('id-ID'));
-      return;
-    }
-    if (data.checkout_url) {
-      window.location.href = data.checkout_url;
-    } else {
-      alert('Pesanan tercatat: ' + data.ref_id + ' (' + (data.payment_method === 'TRIPAY_IDR' ? 'Rp ' + Number(data.amount_idr).toLocaleString('id-ID') : '$' + data.amount_usd + ' USD') + '). ' + (data.gateway_info || 'Lengkapi kredensial di config.php atau Admin > Pengaturan.'));
-    }
-  } catch (e) {
-    alert('Kesalahan jaringan saat memproses order.');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+const target = (document.getElementById('custTarget')?.value || '').trim();
+const address = (document.getElementById('shippingAddress')?.value || '').trim();
+const courier = (document.getElementById('shippingCourier')?.value || 'REG').trim();
+const cfg = window.STORE_CFG || {};
+const apiUrl = (cfg.apiBaseUrl ? cfg.apiBaseUrl.replace(/\/+$/, '') + '/' : '') + 'api/index.php';
+if (!selectedProduct) return alert('Silakan pilih produk terlebih dahulu.');
+if (!target) {
+alert('Silakan isi nomor HP / ID tujuan / nama penerima.');
+document.getElementById('custTarget')?.focus();
+return;
+}
+if (Number(selectedProduct.is_physical) === 1 && !address) {
+closeConfirmModal();
+alert('Alamat pengiriman wajib diisi untuk produk fisik.');
+document.getElementById('shippingAddress')?.focus();
+return;
+}
+const btn = document.getElementById('btnConfirmPay');
+if (btn) btn.disabled = true;
+try {
+const res = await fetch(apiUrl, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+product_code: selectedProduct.code,
+target_number: target,
+shipping_address: address,
+shipping_courier: courier,
+payment_method: selectedPayment
+})
+});
+const data = await res.json();
+if (!data.ok) {
+alert(data.error || 'Gagal membuat pesanan.');
+return;
+}
+if (Number(selectedProduct.is_physical) !== 1) {
+const op = detectOperator(target);
+saveRecentNumber(target, op ? op.name : '');
+}
+closeConfirmModal();
+if (data.payment_method === 'COD') {
+const feeTxt = Number(data.cod_fee_idr) > 0 ? ` | Biaya COD: Rp ${Number(data.cod_fee_idr).toLocaleString('id-ID')}` : '';
+alert('Pesanan COD tercatat! Ref: ' + data.ref_id + ' | Kurir: ' + (data.shipping_courier || '-') + ' | Ongkir: Rp ' + Number(data.shipping_fee_idr).toLocaleString('id-ID') + feeTxt + ' | Total: Rp ' + Number(data.amount_idr).toLocaleString('id-ID'));
+return;
+}
+if (data.checkout_url) {
+window.location.href = data.checkout_url;
+} else {
+alert('Pesanan tercatat: ' + data.ref_id + ' (' + (data.payment_method === 'TRIPAY_IDR' ? 'Rp ' + Number(data.amount_idr).toLocaleString('id-ID') : '$' + data.amount_usd + ' USD') + '). ' + (data.gateway_info || 'Lengkapi kredensial di config.php atau Admin > Pengaturan.'));
+}
+} catch (e) {
+alert('Kesalahan jaringan saat memproses order.');
+} finally {
+if (btn) btn.disabled = false;
+}
 }
