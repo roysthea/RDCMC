@@ -163,135 +163,120 @@ html.dark-mode .,body.dark-mode .{background-image:url("data:image/svg+xml,%3Csv
 .adm-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(max-width:560px){.adm-grid-2{grid-template-columns:1fr}}
 .adm-btn-sm{display:inline-block;padding:5px 10px;border-radius:8px;border:0;background:#f67938;color:#fff;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none}.adm-btn-del{background:#dc2626}
 .adm-msg{padding:9px 12px;border-radius:10px;background:#dcfce7;color:#166534;font-size:12px;font-weight:700;margin-bottom:10px}
-/* Isi baru di dalam #header (logo kiri atas, Scan kanan atas, member & saldo) */
 .rd-hdr-inner {
-  width: 100%;
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  text-align: left;
-  padding: 2px 8px 34px;
-  box-sizing: border-box;
-  gap: 14px;
+width: 100%;
+flex: 1 1 auto;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+align-items: stretch;
+text-align: left;
+padding: 2px 8px 34px;
+box-sizing: border-box;
+gap: 14px;
 }
-
 .rd-hdr-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 10px;
+width: 100%;
 }
-
 .rd-hdr-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px 5px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  text-decoration: none;
-  line-height: 1;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 12px 5px 9px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.24);
+border: 1px solid rgba(255, 255, 255, 0.38);
+backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
+text-decoration: none;
+line-height: 1;
 }
-
 .rd-hdr-brand {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  color: #1f2937;
+font-family: Arial, Helvetica, sans-serif;
+font-size: 14px;
+font-weight: 800;
+letter-spacing: 0.2px;
+color: #1f2937;
 }
-
 .rd-hdr-brand b {
-  color: #007700;
+color: #007700;
 }
-
 .rd-hdr-scan {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 44px;
-  padding: 4px 6px;
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.1;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+display: inline-flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 2px;
+min-width: 44px;
+padding: 4px 6px;
+border-radius: 0;
+background: transparent;
+border: 0;
+backdrop-filter: none;
+-webkit-backdrop-filter: none;
+color: #ffffff;
+text-decoration: none;
+font-size: 10px;
+font-weight: 700;
+line-height: 1.1;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
-
 .rd-hdr-member {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding-left: 2px;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 3px;
+padding-left: 2px;
 }
-
 .rd-hdr-user {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-size: 12.5px;
+font-weight: 600;
+color: rgba(255, 255, 255, 0.94);
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
-
 .rd-hdr-balance {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+display: inline-flex;
+align-items: center;
+gap: 8px;
 }
-
 .rd-hdr-balance strong {
-  font-size: 24px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.2px;
-  line-height: 1.15;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+font-size: 24px;
+font-weight: 800;
+color: #ffffff;
+letter-spacing: 0.2px;
+line-height: 1.15;
+text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
-
 .rd-hdr-eye {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px;
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.9);
-  cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 3px;
+border: 0;
+background: transparent;
+color: rgba(255, 255, 255, 0.9);
+cursor: pointer;
 }
-
 .rd-hdr-auth {
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
+font-size: 13px;
+font-weight: 700;
+color: #ffffff;
 }
-
 .rd-hdr-auth a {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+color: #ffffff;
+text-decoration: underline;
+text-underline-offset: 2px;
 }
-/* Redupkan sedikit header orange & pita ungu saat dark mode */
 .dark-mode #header {
-  filter: brightness(0.84) saturate(0.95);
+filter: brightness(0.84) saturate(0.95);
 }
-
 .dark-mode .header-dasi {
-  filter: brightness(0.88);
+filter: brightness(0.88);
 }
