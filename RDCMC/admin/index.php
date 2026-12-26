@@ -527,46 +527,46 @@ $editProd = $st->fetch();
 
 <script>
 (function(){
-  var localVer = <?= json_encode($appVersion) ?>;
-  var url = 'https://raw.githubusercontent.com/roysthea/RDCMC/main/version.json?t=' + Date.now();
-  function cmpVer(a, b){
-    var pa = String(a || '0').replace(/^v/i,'').split('.').map(Number);
-    var pb = String(b || '0').replace(/^v/i,'').split('.').map(Number);
-    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
-      var x = pa[i] || 0, y = pb[i] || 0;
-      if (x > y) return 1;
-      if (x < y) return -1;
-    }
-    return 0;
-  }
-  fetch(url, { cache: 'no-store' })
-    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function(d){
-      var st = document.getElementById('rdUpdateStatus');
-      var bn = document.getElementById('rdUpdateBanner');
-      if (!d || !d.version) { if (st) st.textContent = 'Format version.json belum valid.'; return; }
-      if (cmpVer(d.version, localVer) > 0) {
-        if (st) st.innerHTML = '<strong style="color:#ea580c;">Update v' + d.version + ' tersedia!</strong>';
-        if (bn) {
-          document.getElementById('rdUpdateTitle').textContent = 'Tersedia Versi v' + d.version + (d.released ? ' (' + d.released + ')' : '');
-          var lnk = document.getElementById('rdUpdateLink');
-          lnk.href = d.download_url || 'https://github.com/roysthea/RDCMC';
-          var ul = document.getElementById('rdUpdateList');
-          ul.innerHTML = '';
-          (Array.isArray(d.changelog) ? d.changelog : []).forEach(function(item){
-            var li = document.createElement('li');
-            li.textContent = String(item);
-            ul.appendChild(li);
-          });
-          bn.style.display = 'block';
-        }
-      } else {
-        if (st) st.textContent = 'Sudah versi terbaru.';
-      }
-    })
-    .catch(function(){
-      var st = document.getElementById('rdUpdateStatus');
-      if (st) st.textContent = 'Belum bisa membaca version.json di GitHub.';
-    });
+var localVer = <?= json_encode($appVersion) ?>;
+var url = 'https://raw.githubusercontent.com/roysthea/RDCMC/main/version.json?t=' + Date.now();
+function cmpVer(a, b){
+var pa = String(a || '0').replace(/^v/i,'').split('.').map(Number);
+var pb = String(b || '0').replace(/^v/i,'').split('.').map(Number);
+for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+var x = pa[i] || 0, y = pb[i] || 0;
+if (x > y) return 1;
+if (x < y) return -1;
+}
+return 0;
+}
+fetch(url, { cache: 'no-store' })
+.then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+.then(function(d){
+var st = document.getElementById('rdUpdateStatus');
+var bn = document.getElementById('rdUpdateBanner');
+if (!d || !d.version) { if (st) st.textContent = 'Format version.json belum valid.'; return; }
+if (cmpVer(d.version, localVer) > 0) {
+if (st) st.innerHTML = '<strong style="color:#ea580c;">Update v' + d.version + ' tersedia!</strong>';
+if (bn) {
+document.getElementById('rdUpdateTitle').textContent = 'Tersedia Versi v' + d.version + (d.released ? ' (' + d.released + ')' : '');
+var lnk = document.getElementById('rdUpdateLink');
+lnk.href = d.download_url || 'https://github.com/roysthea/RDCMC';
+var ul = document.getElementById('rdUpdateList');
+ul.innerHTML = '';
+(Array.isArray(d.changelog) ? d.changelog : []).forEach(function(item){
+var li = document.createElement('li');
+li.textContent = String(item);
+ul.appendChild(li);
+});
+bn.style.display = 'block';
+}
+} else {
+if (st) st.textContent = 'Sudah versi terbaru.';
+}
+})
+.catch(function(){
+var st = document.getElementById('rdUpdateStatus');
+if (st) st.textContent = 'Belum bisa membaca version.json di GitHub.';
+});
 })();
 </script>
