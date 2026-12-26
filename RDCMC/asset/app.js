@@ -1,82 +1,75 @@
 function getShippingServices() {
-  const cfg = window.STORE_CFG || {};
-  if (Array.isArray(cfg.shippingServices) && cfg.shippingServices.length > 0) {
-    return cfg.shippingServices;
-  }
-  return [
-    { code: 'REG', name: 'Reguler (JNE/J&T)', rate_idr: Number(cfg.shipRateIdr) || 15000, rate_usd: Number(cfg.shipRateUsd) || 1.0, etd: '2-4 hari' }
-  ];
+const cfg = window.STORE_CFG || {};
+if (Array.isArray(cfg.shippingServices) && cfg.shippingServices.length > 0) {
+return cfg.shippingServices;
 }
-
+return [
+{ code: 'REG', name: 'Reguler (JNE/J&T)', rate_idr: Number(cfg.shipRateIdr) || 15000, rate_usd: Number(cfg.shipRateUsd) || 1.0, etd: '2-4 hari' }
+];
+}
 function getSelectedCourier() {
-  const sel = document.getElementById('shippingCourier');
-  const services = getShippingServices();
-  const code = (sel && sel.value) ? sel.value : services[0].code;
-  return services.find(s => String(s.code).toUpperCase() === String(code).toUpperCase()) || services[0];
+const sel = document.getElementById('shippingCourier');
+const services = getShippingServices();
+const code = (sel && sel.value) ? sel.value : services[0].code;
+return services.find(s => String(s.code).toUpperCase() === String(code).toUpperCase()) || services[0];
 }
-
 function calcShipping(prod) {
-  if (!prod || Number(prod.is_physical) !== 1) return { kg: 0, idr: 0, usd: 0, free: false, courier: null };
-  const cfg = window.STORE_CFG || {};
-  const svc = getSelectedCourier();
-  const priceIdr = Number(prod.price_idr) || 0;
-  const freeMin = Number(cfg.freeShipMinIdr) || 0;
-  const free = freeMin > 0 && priceIdr >= freeMin;
-  const kg = Math.max(1, Math.ceil((Number(prod.weight_gram) || 0) / 1000));
-  return {
-    kg,
-    free,
-    courier: svc,
-    idr: free ? 0 : kg * (Number(svc.rate_idr) || 0),
-    usd: free ? 0 : kg * (Number(svc.rate_usd) || 0)
-  };
+if (!prod || Number(prod.is_physical) !== 1) return { kg: 0, idr: 0, usd: 0, free: false, courier: null };
+const cfg = window.STORE_CFG || {};
+const svc = getSelectedCourier();
+const priceIdr = Number(prod.price_idr) || 0;
+const freeMin = Number(cfg.freeShipMinIdr) || 0;
+const free = freeMin > 0 && priceIdr >= freeMin;
+const kg = Math.max(1, Math.ceil((Number(prod.weight_gram) || 0) / 1000));
+return {
+kg,
+free,
+courier: svc,
+idr: free ? 0 : kg * (Number(svc.rate_idr) || 0),
+usd: free ? 0 : kg * (Number(svc.rate_usd) || 0)
+};
 }
-
 function getCodFee(prod, method) {
-  if (method !== 'COD' || !prod || Number(prod.is_physical) !== 1) return { idr: 0, usd: 0 };
-  const cfg = window.STORE_CFG || {};
-  return {
-    idr: Math.max(0, Number(cfg.codFeeIdr) || 0),
-    usd: Math.max(0, Number(cfg.codFeeUsd) || 0)
-  };
+if (method !== 'COD' || !prod || Number(prod.is_physical) !== 1) return { idr: 0, usd: 0 };
+const cfg = window.STORE_CFG || {};
+return {
+idr: Math.max(0, Number(cfg.codFeeIdr) || 0),
+usd: Math.max(0, Number(cfg.codFeeUsd) || 0)
+};
 }
-
 function syncPaymentOptions() {
-  const isPhys = selectedProduct && Number(selectedProduct.is_physical) === 1;
-  const cfg = window.STORE_CFG || {};
-  const codEnabled = !!cfg.codEnabled;
-  const codBtn = document.getElementById('payCodBtn');
-  const codNoteBox = document.getElementById('codNoteBox');
-  const shipBox = document.getElementById('shippingCourierBox');
-
-  if (shipBox) shipBox.style.display = isPhys ? 'block' : 'none';
-  if (codBtn) {
-    codBtn.style.display = (isPhys && codEnabled) ? 'inline-flex' : 'none';
-  }
-  if (codNoteBox) {
-    codNoteBox.style.display = (isPhys && codEnabled && selectedPayment === 'COD' && cfg.codNote) ? 'block' : 'none';
-  }
-  if ((!isPhys || !codEnabled) && selectedPayment === 'COD') {
-    setPaymentMethod('PAYPAL_USD');
-  }
+const isPhys = selectedProduct && Number(selectedProduct.is_physical) === 1;
+const cfg = window.STORE_CFG || {};
+const codEnabled = !!cfg.codEnabled;
+const codBtn = document.getElementById('payCodBtn');
+const codNoteBox = document.getElementById('codNoteBox');
+const shipBox = document.getElementById('shippingCourierBox');
+if (shipBox) shipBox.style.display = isPhys ? 'block' : 'none';
+if (codBtn) {
+codBtn.style.display = (isPhys && codEnabled) ? 'inline-flex' : 'none';
 }
-
+if (codNoteBox) {
+codNoteBox.style.display = (isPhys && codEnabled && selectedPayment === 'COD' && cfg.codNote) ? 'block' : 'none';
+}
+if ((!isPhys || !codEnabled) && selectedPayment === 'COD') {
+setPaymentMethod('PAYPAL_USD');
+}
+}
 function setPaymentMethod(method) {
-  selectedPayment = method;
-  document.querySelectorAll('.pay-opt-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.method === method);
-  });
-  syncPaymentOptions();
-  updateSummary();
-  if (typeof updateConfirmModal === 'function') updateConfirmModal();
+selectedPayment = method;
+document.querySelectorAll('.pay-opt-btn').forEach(b => {
+b.classList.toggle('active', b.dataset.method === method);
+});
+syncPaymentOptions();
+updateSummary();
+if (typeof updateConfirmModal === 'function') updateConfirmModal();
 }
-
 function renderProducts() {
-  const box = document.getElementById('productContainer');
-  if (!box) return;
-  const kw = (searchKeyword || '').trim().toLowerCase();
-  const list = (CATALOG || []).filter(p => {
-    const matchCat = currentCategory === 'all' || p.category === currentCategory;
+const box = document.getElementById('productContainer');
+if (!box) return;
+const kw = (searchKeyword || '').trim().toLowerCase();
+const list = (CATALOG || []).filter(p => {
+const matchCat = currentCategory === 'all' || p.category === currentCategory;
     const matchKw = !kw || p.name.toLowerCase().includes(kw) || p.code.toLowerCase().includes(kw);
     return matchCat && matchKw;
   });
