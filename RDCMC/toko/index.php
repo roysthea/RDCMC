@@ -6,73 +6,69 @@
  * 2) https://rdcmc.my.id/index.php?toko=digital (Non-Fisik + Tagihan PPOB)
  * 3) https://rdcmc.my.id/index.php?toko=fisik   (Produk Fisik / Perlengkapan HP)
  */
-
 $rdDirectAccess = !defined('RD_IN_INDEX') && !isset($toko);
 if ($rdDirectAccess) {
-    $qs = [];
-    if (isset($_GET['toko'])) $qs['toko'] = (string)$_GET['toko'];
-    if (isset($_GET['q']))    $qs['q']    = (string)$_GET['q'];
-    if (empty($qs['toko']))   $qs['toko'] = 'all';
-    header('Location: ../index.php?' . http_build_query($qs));
-    exit;
+$qs = [];
+if (isset($_GET['toko'])) $qs['toko'] = (string)$_GET['toko'];
+if (isset($_GET['q']))    $qs['q']    = (string)$_GET['q'];
+if (empty($qs['toko']))   $qs['toko'] = 'all';
+header('Location: ../index.php?' . http_build_query($qs));
+exit;
 }
-
 if (!function_exists('toko_url')) {
-    function toko_url($cat = 'all') {
-        return 'index.php?toko=' . urlencode((string)$cat);
-    }
+function toko_url($cat = 'all') {
+return 'index.php?toko=' . urlencode((string)$cat);
 }
-
+}
 $activeToko = strtolower(trim((string)($_GET['toko'] ?? ($toko ?? 'all'))));
 if ($activeToko === 'digital') {
-    $initialFilter = 'nonfisik';
-    $pageHeading   = 'Produk Digital';
+$initialFilter = 'nonfisik';
+$pageHeading   = 'Produk Digital';
 } elseif ($activeToko === 'fisik') {
-    $initialFilter = 'fisik';
-    $pageHeading   = 'Produk Fisik';
+$initialFilter = 'fisik';
+$pageHeading   = 'Produk Fisik';
 } elseif ($activeToko === 'tagihan' || $activeToko === 'ppob') {
-    $initialFilter = 'tagihan';
-    $pageHeading   = 'Pembayaran & Tagihan';
+$initialFilter = 'tagihan';
+$pageHeading   = 'Pembayaran & Tagihan';
 } else {
-    $initialFilter = 'all';
-    $pageHeading   = 'Semua Kategori';
+$initialFilter = 'all';
+$pageHeading   = 'Semua Kategori';
 }
-
 $rdKatGroups = [
-    [
-        'key'   => 'nonfisik',
-        'title' => 'Produk Digital',
-        'badge' => 'Non-Fisik',
-        'items' => [
-            [
-                'name' => 'Pulsa',
-                'keys' => 'pulsa telkomsel indosat xl axis tri smartfren',
-                'url'  => toko_url('pulsa'),
-                'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>',
-            ],
-            [
-                'name' => 'Paket Data',
-                'keys' => 'paket data kuota internet',
-                'url'  => toko_url('data'),
-                'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>',
-            ],
-            [
-                'name' => 'Masa Aktif',
-                'keys' => 'masa aktif kartu perpanjang',
-                'url'  => toko_url('pulsa') . '&kat=masa-aktif',
-                'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-            ],
-            [
-                'name' => 'E-Wallet',
-                'keys' => 'ewallet e-wallet dana ovo gopay shopeepay linkaja',
-                'url'  => toko_url('ewallet'),
-                'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>',
-            ],
-            [
-                'name' => 'Token PLN',
-                'keys' => 'token pln listrik prabayar',
-                'url'  => toko_url('pln'),
-                'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66L13 3h1l-1 7h3.5c.49 0 .56.33.47.51L11 21z"/></svg>',
+[
+'key'   => 'nonfisik',
+'title' => 'Produk Digital',
+'badge' => 'Non-Fisik',
+'items' => [
+[
+'name' => 'Pulsa',
+'keys' => 'pulsa telkomsel indosat xl axis tri smartfren',
+'url'  => toko_url('pulsa'),
+'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>',
+],
+[
+'name' => 'Paket Data',
+'keys' => 'paket data kuota internet',
+'url'  => toko_url('data'),
+'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>',
+],
+[
+'name' => 'Masa Aktif',
+'keys' => 'masa aktif kartu perpanjang',
+'url'  => toko_url('pulsa') . '&kat=masa-aktif',
+'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+],
+[
+'name' => 'E-Wallet',
+'keys' => 'ewallet e-wallet dana ovo gopay shopeepay linkaja',
+'url'  => toko_url('ewallet'),
+'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>',
+],
+[
+'name' => 'Token PLN',
+'keys' => 'token pln listrik prabayar',
+'url'  => toko_url('pln'),
+'icon' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66L13 3h1l-1 7h3.5c.49 0 .56.33.47.51L11 21z"/></svg>',
             ],
             [
                 'name' => 'Game',
