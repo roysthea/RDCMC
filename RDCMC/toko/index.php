@@ -1,45 +1,34 @@
 <?php
-/**
- * toko/index.php — Direktori Semua Kategori RDCMC (28 Kategori Monokrom)
- * Mendukung 3 halaman sekaligus:
- * 1) https://rdcmc.my.id/toko/index.php       (atau index.php?toko=all)
- * 2) https://rdcmc.my.id/index.php?toko=digital (Non-Fisik + Tagihan PPOB)
- * 3) https://rdcmc.my.id/index.php?toko=fisik   (Produk Fisik / Perlengkapan HP)
- */
-
 $rdDirectAccess = !defined('RD_IN_INDEX') && !isset($toko);
 if ($rdDirectAccess) {
-    $qs = [];
-    if (isset($_GET['toko'])) $qs['toko'] = (string)$_GET['toko'];
-    if (isset($_GET['q']))    $qs['q']    = (string)$_GET['q'];
-    if (empty($qs['toko']))   $qs['toko'] = 'all';
-    header('Location: ../index.php?' . http_build_query($qs));
-    exit;
+$qs = [];
+if (isset($_GET['toko'])) $qs['toko'] = (string)$_GET['toko'];
+if (isset($_GET['q']))    $qs['q']    = (string)$_GET['q'];
+if (empty($qs['toko']))   $qs['toko'] = 'all';
+header('Location: ../index.php?' . http_build_query($qs));
+exit;
 }
-
 if (!function_exists('toko_url')) {
-    function toko_url($cat = 'all') {
-        return 'index.php?toko=' . urlencode((string)$cat);
-    }
+function toko_url($cat = 'all') {
+return 'index.php?toko=' . urlencode((string)$cat);
 }
-
+}
 $activeToko = strtolower(trim((string)($_GET['toko'] ?? ($toko ?? 'all'))));
 if ($activeToko === 'digital') {
-    $initialFilter = 'nonfisik';
-    $pageHeading   = 'Produk Digital';
+$initialFilter = 'nonfisik';
+$pageHeading   = 'Produk Digital';
 } elseif ($activeToko === 'fisik') {
-    $initialFilter = 'fisik';
-    $pageHeading   = 'Produk Fisik';
+$initialFilter = 'fisik';
+$pageHeading   = 'Produk Fisik';
 } elseif ($activeToko === 'tagihan' || $activeToko === 'ppob') {
-    $initialFilter = 'tagihan';
-    $pageHeading   = 'Pembayaran & Tagihan';
+$initialFilter = 'tagihan';
+$pageHeading   = 'Pembayaran & Tagihan';
 } else {
-    $initialFilter = 'all';
-    $pageHeading   = 'Semua Kategori';
+$initialFilter = 'all';
+$pageHeading   = 'Semua Kategori';
 }
-
 $rdKatGroups = [
-    [
+[
         'key'   => 'nonfisik',
         'title' => 'Produk Digital',
         'badge' => 'Non-Fisik',
