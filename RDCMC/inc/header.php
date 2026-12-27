@@ -467,8 +467,8 @@ document.documentElement.classList.add('dark-mode');
 --rd-header-jass-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,5 C400,60 600,60 1000,5 L1000,100 L0,100 Z' fill='%231a1a1a'/%3E%3Cpath d='M0,5 C400,60 600,60 1000,5' fill='none' stroke='%232d2d2d' stroke-width='4'/%3E%3C/svg%3E");
 }
 </style>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/roysthea-skin.css?v=20261225-v5"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/style.css?v=20261225-v5"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/roysthea-skin.css?v=20261227-v10"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/style.css?v=20261227-v10"/>
 <link rel="stylesheet" href="<?= $h($assetRoot) ?>/extra.css?v=20261227-v10"/> 
 </head>
 <body class="d-block <?= $h($bodyClass) ?>">
