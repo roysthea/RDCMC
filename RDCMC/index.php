@@ -19,9 +19,9 @@ if (!empty($settings['site_tagline'])) { $siteTagline = $settings['site_tagline'
 if (!empty($settings['site_desc'])) { $siteDesc = $settings['site_desc']; }
 $reqHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')
-    || (strpos((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"scheme":"https"') !== false)
-    || (stripos($reqHost, 'rdcmc.my.id') !== false);
+|| (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')
+|| (strpos((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"scheme":"https"') !== false)
+|| (stripos($reqHost, 'rdcmc.my.id') !== false);
 $reqScheme = $isHttps ? 'https' : 'http';
 $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 $detectedSiteUrl = $reqScheme . '://' . $reqHost . ($scriptDir !== '' ? $scriptDir : '') . '/';
@@ -29,7 +29,7 @@ if (empty($canonicalUrl)) { $canonicalUrl = $detectedSiteUrl; }
 if (!empty($settings['site_url'])) { $canonicalUrl = $settings['site_url']; }
 if (!empty($settings['theme_color'])) { $themeColor = $settings['theme_color']; }
 $tickerText = $settings['ticker_text'] ?? '24 Jam • Promo Pulsa & Game • COD & PayPal (USD) • RDCMC';
-$cssUrl = $settings['css_url'] ?? 'https://cdn.jsdelivr.net/gh/roysthea/MobilePulsa@main/roysthea-skin.css?v=20261220-cms';
+$cssUrl = $settings['css_url'] ?? 'https://cdn.jsdelivr.net/gh/roysthea/RDCMC@main/asset/roysthea-skin.css?v=20261220-cms';
 $apiBaseUrl = rtrim(trim($settings['api_base_url'] ?? ''), '/');
 $shipRateIdr = (int)($settings['shipping_rate_idr'] ?? 15000);
 $shipRateUsd = (float)($settings['shipping_rate_usd'] ?? 1.00);
@@ -48,7 +48,7 @@ $codFeeIdr = max(0, (int)($settings['cod_fee_idr'] ?? 0));
 $codFeeUsd = max(0.0, (float)($settings['cod_fee_usd'] ?? 0.00));
 $codNote = trim($settings['cod_note'] ?? '');
 if (!function_exists('toko_url')) {
-    function toko_url($cat = 'all') { return 'index.php?toko=' . urlencode((string)$cat); }
+function toko_url($cat = 'all') { return 'index.php?toko=' . urlencode((string)$cat); }
 }
 $toko = isset($_GET['toko']) ? strtolower(trim($_GET['toko'])) : '';
 $page = isset($_GET['page']) ? strtolower(trim($_GET['page'])) : 'home';
