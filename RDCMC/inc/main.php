@@ -296,6 +296,13 @@ $fisikCategories = [
 <?php endforeach; ?>
 </div>
 </section>
+<!-- 4. Blok SEO ringkas + H1 beranda (monokrom, selaras desain aplikasi) -->
+<section class="rd-card" style="padding:14px 16px;">
+  <h1 style="margin:0 0 6px;font-size:14.5px;font-weight:800;line-height:1.35;color:inherit;">RDCMC &mdash; Pulsa, Paket Data, PPOB &amp; Perlengkapan Smartphone</h1>
+  <p style="margin:0;font-size:12.5px;line-height:1.55;opacity:0.82;">
+    Layanan transaksi <a href="<?= toko_url('digital') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">produk digital</a> seperti pulsa semua operator, paket data, e-wallet, token PLN, voucher game, hingga pembayaran tagihan BPJS, PDAM, internet, dan TV kabel dalam satu tempat. Tersedia juga katalog <a href="<?= toko_url('fisik') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">perlengkapan smartphone</a> (charger, kabel data, headset, TWS, softcase, TG, powerbank) serta panduan lengkap di <a href="<?= page_url('blog') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">blog RDCMC</a>.
+  </p>
+</section>
 <?php break; } ?>
 </main>
 <script>
