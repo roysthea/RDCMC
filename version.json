@@ -1,9 +1,10 @@
 {
-"version": "1.1.0",
+"version": "1.2.0",
 "released": "2026-12-27",
 "changelog": [
-"notifikasi pembaruan",
-"Header member & saldo + halaman Semua Toko terbaru dan membersihkan sisa sisa script yg tidak di gunakan"
+"Alur Token Listrik PLN (toko/pln.php)",
+"Kalkulator Pemakaian Setrum Rumah (tools/kalkulator-setrum.php)",
+"Halaman konfirmasi pembayaran terpadu (toko/cekout.php) dan routing ?toko=pln"
 ],
 "download_url": "https://github.com/roysthea/RDCMC/archive/refs/heads/main.zip"
 }
