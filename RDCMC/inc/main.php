@@ -22,7 +22,7 @@ $hdrSaldoFmt = 'Rp ' . number_format($hdrSaldoIdr, 0, ',', '.');
 <div class="rd-hdr-top">
 <a class="rd-hdr-logo" href="<?= page_url('home') ?>" title="<?= htmlspecialchars($siteTitle ?? 'RDCMC', ENT_QUOTES, 'UTF-8') ?>">
 <img src="asset/icons/rd.png" alt="RD" width="22" height="22" style="width:22px;height:22px;object-fit:contain;border-radius:999px;display:block;"/>
-<span class="rd-hdr-brand">RD<b>CMC</b></span>
+<span class="rd-hdr-brand"><b>CMC</b></span>
 </a>
 <a class="rd-hdr-scan" href="<?= function_exists('toko_url') ? toko_url('all') : page_url('home') ?>" aria-label="Scan QR" title="Scan QR" style="background:transparent !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:4px 6px !important;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -71,7 +71,7 @@ $dasiItems = [
 [
 'icon'    => '🛡️',
 'title'   => 'Praktis, Ringkas & Aman',
-'excerpt' => 'Cek kategori digital hingga produk fisik dengan navigasi yang bersih.',
+'excerpt' => 'Cek kategori digital hingga perlengkapan smartphone dengan navigasi bersih.',
 'url'     => function_exists('toko_url') ? toko_url('digital') : page_url('home'),
 ],
 [
@@ -118,23 +118,21 @@ case 'dashboard': include __DIR__ . '/../user/dashboard.php'; break;
 case 'admin': include __DIR__ . '/../admin/index.php'; break;
 case 'home':
 default:
-// Kategori 3x4 (maks 11 kategori + 1 slot "Semua" di kanan bawah)
+// 1) Kategori Atas: tepat 2x4 (7 kategori + 1 slot "Semua" = 8 kotak)
 $defaultTiles = [
-['slug' => 'pulsa',       'name' => 'Pulsa',        'url' => toko_url('pulsa')],
-['slug' => 'data',        'name' => 'Data',         'url' => toko_url('data')],
-['slug' => 'pln',         'name' => 'PLN',          'url' => toko_url('pln')],
-['slug' => 'ewallet',     'name' => 'E-Wallet',     'url' => toko_url('ewallet')],
-['slug' => 'game',        'name' => 'Game',         'url' => toko_url('game')],
-['slug' => 'voucher',     'name' => 'Voucher',      'url' => toko_url('voucher')],
-['slug' => 'bpjs',        'name' => 'BPJS',         'url' => toko_url('bpjs')],
-['slug' => 'pdam',        'name' => 'PDAM',         'url' => toko_url('pdam')],
-['slug' => 'internet',    'name' => 'Internet',     'url' => toko_url('internet')],
-['slug' => 'tv',          'name' => 'TV Kabel',     'url' => toko_url('tv')],
-['slug' => 'fisik',       'name' => 'Produk Fisik', 'url' => toko_url('fisik')],
+['slug' => 'pulsa',    'name' => 'Pulsa',    'url' => toko_url('pulsa')],
+['slug' => 'data',     'name' => 'Data',     'url' => toko_url('data')],
+['slug' => 'ewallet',  'name' => 'E-Wallet', 'url' => toko_url('ewallet')],
+['slug' => 'pln',      'name' => 'PLN',      'url' => toko_url('pln')],
+['slug' => 'game',     'name' => 'Game',     'url' => toko_url('game')],
+['slug' => 'voucher',  'name' => 'Voucher',  'url' => toko_url('voucher')],
+['slug' => 'bpjs',     'name' => 'BPJS',     'url' => toko_url('bpjs')],
+['slug' => 'pdam',     'name' => 'PDAM',     'url' => toko_url('pdam')],
+['slug' => 'internet', 'name' => 'Internet', 'url' => toko_url('internet')],
 ];
 $gridCategories = [];
 if (!empty($categories) && is_array($categories)) {
-foreach (array_slice($categories, 0, 11) as $cat) {
+foreach (array_slice($categories, 0, 7) as $cat) {
 $slug = (string)($cat['slug'] ?? 'shop');
 $name = (string)($cat['name'] ?? ucfirst($slug));
 if ($slug === 'pulsa')     $url = toko_url('pulsa');
@@ -149,10 +147,10 @@ $gridCategories[] = [
 ];
 }
 }
-if (count($gridCategories) < 11) {
+if (count($gridCategories) < 7) {
 $used = array_map(fn($c) => mb_strtolower($c['slug'], 'UTF-8'), $gridCategories);
 foreach ($defaultTiles as $def) {
-if (count($gridCategories) >= 11) break;
+if (count($gridCategories) >= 7) break;
 if (in_array($def['slug'], $used, true)) continue;
 $gridCategories[] = [
 'slug' => $def['slug'],
@@ -162,37 +160,52 @@ $gridCategories[] = [
 ];
 }
 }
-// Ambil maksimal 8 produk fisik dari $products yang sudah dimuat index.php (is_physical == 1)
-$fisikItems = [];
-if (!empty($products) && is_array($products)) {
-foreach ($products as $p) {
-if (empty($p['is_physical'])) continue;
-$price = (int)($p['price_idr'] ?? 0);
-$priceLabel = $price >= 1000
-? 'Rp ' . rtrim(rtrim(number_format($price / 1000, 1, ',', '.'), '0'), ',') . 'rb'
-: 'Rp ' . number_format($price, 0, ',', '.');
-$fisikItems[] = [
-'name'  => (string)($p['name'] ?? 'Produk'),
-'price' => $priceLabel,
-'url'   => toko_url('fisik') . '&id=' . (int)($p['id'] ?? 0),
+
+// 3) Kategori Bawah (Kategori Perlengkapan Smartphone / Produk Fisik): tepat 2x4 (8 ikon kategori)
+$fisikCategories = [
+[
+'name' => 'Charger',
+'url'  => toko_url('fisik') . '&kat=charger',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+],
+[
+'name' => 'Kabel Data',
+'url'  => toko_url('fisik') . '&kat=kabel',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
+],
+[
+'name' => 'Headset',
+'url'  => toko_url('fisik') . '&kat=headset',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+],
+[
+'name' => 'Softcase',
+'url'  => toko_url('fisik') . '&kat=softcase',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4"/><circle cx="10" cy="6" r=".8" fill="currentColor"/><circle cx="14" cy="6" r=".8" fill="currentColor"/></svg>',
+],
+[
+'name' => 'TG',
+'url'  => toko_url('fisik') . '&kat=tg',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 8l4-4"/><path d="M10 13l6-6"/></svg>',
+],
+[
+'name' => 'Powerbank',
+'url'  => toko_url('fisik') . '&kat=powerbank',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12.5 8l-2.5 4h4l-2.5 4"/><line x1="9" y1="18" x2="15" y2="18"/></svg>',
+],
+[
+'name' => 'Holder HP',
+'url'  => toko_url('fisik') . '&kat=holder',
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="14" rx="2"/><path d="M12 16v5"/><path d="M8 21h8"/></svg>',
+],
+[
+'name' => 'Semua',
+'url'  => toko_url('fisik'),
+'icon' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+],
 ];
-if (count($fisikItems) >= 8) break;
-}
-}
-if (empty($fisikItems)) {
-$fisikItems = [
-['name' => 'Kaos Polos', 'price' => 'Rp 55rb',  'url' => toko_url('fisik')],
-['name' => 'Hoodie',     'price' => 'Rp 120rb', 'url' => toko_url('fisik')],
-['name' => 'Topi',       'price' => 'Rp 35rb',  'url' => toko_url('fisik')],
-['name' => 'Tas',        'price' => 'Rp 85rb',  'url' => toko_url('fisik')],
-['name' => 'Powerbank',  'price' => 'Rp 110rb', 'url' => toko_url('fisik')],
-['name' => 'Earphone',   'price' => 'Rp 45rb',  'url' => toko_url('fisik')],
-['name' => 'Charger',    'price' => 'Rp 40rb',  'url' => toko_url('fisik')],
-['name' => 'Casing HP',  'price' => 'Rp 25rb',  'url' => toko_url('fisik')],
-];
-}
 ?>
-<!-- 1. Kategori & Produk (Grid 3x4, tombol Semua di kanan bawah) -->
+<!-- 1. Kategori & Produk (Grid 2x4 = 8 kotak dengan capsule monokrom) -->
 <section class="rd-card">
 <div class="rd-card-head">
 <h2>Kategori &amp; Produk</h2>
@@ -201,17 +214,17 @@ $fisikItems = [
 <div class="rd-cat-grid">
 <?php foreach ($gridCategories as $item): ?>
 <a class="rd-cat-item" data-slug="<?= htmlspecialchars($item['slug'], ENT_QUOTES, 'UTF-8') ?>" href="<?= htmlspecialchars($item['url'], ENT_QUOTES, 'UTF-8') ?>">
-<span class="rd-cat-icon"><?= $item['icon'] ?></span>
+<span class="rd-cat-icon rd-ico-mono"><?= $item['icon'] ?></span>
 <span class="rd-cat-label"><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></span>
 </a>
 <?php endforeach; ?>
 <a class="rd-cat-item rd-cat-all" data-slug="all" href="<?= toko_url('all') ?>">
-<span class="rd-cat-icon"><?= $catIcons['all'] ?? '' ?></span>
+<span class="rd-cat-icon rd-ico-mono"><?= $catIcons['all'] ?? '' ?></span>
 <span class="rd-cat-label">Semua</span>
 </a>
 </div>
 </section>
-<!-- 2. Spesial cuma buat kamu -->
+<!-- 2. Spesial cuma buat kamu (TIDAK DIUBAH — tetap 2 kartu asli) -->
 <section class="rd-special-section">
 <h2 class="rd-section-title">Spesial cuma buat kamu</h2>
 <div class="rd-special-grid">
@@ -242,23 +255,17 @@ $fisikItems = [
 </a>
 </div>
 </section>
-<!-- 3. Produk Fisik (Grid 2x4) -->
+<!-- 3. Produk Fisik (Grid 2x4 = 8 ikon kategori perlengkapan smartphone monokrom) -->
 <section class="rd-card rd-fisik-card">
 <div class="rd-card-head">
 <h2>Produk Fisik</h2>
 <a class="rd-head-chevron" href="<?= toko_url('fisik') ?>" aria-label="Lihat semua produk fisik">&rsaquo;</a>
 </div>
 <div class="rd-fisik-grid">
-<?php foreach ($fisikItems as $fp): ?>
-<a class="rd-fisik-item" href="<?= htmlspecialchars($fp['url'], ENT_QUOTES, 'UTF-8') ?>">
-<div class="rd-fisik-thumb" aria-hidden="true">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-<polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
-</svg>
-</div>
-<div class="rd-fisik-name"><?= htmlspecialchars($fp['name'], ENT_QUOTES, 'UTF-8') ?></div>
-<div class="rd-fisik-price"><?= htmlspecialchars($fp['price'], ENT_QUOTES, 'UTF-8') ?></div>
+<?php foreach ($fisikCategories as $fc): ?>
+<a class="rd-fisik-item" href="<?= htmlspecialchars($fc['url'], ENT_QUOTES, 'UTF-8') ?>">
+<span class="rd-fisik-thumb rd-ico-mono" aria-hidden="true"><?= $fc['icon'] ?></span>
+<span class="rd-fisik-name"><?= htmlspecialchars($fc['name'], ENT_QUOTES, 'UTF-8') ?></span>
 </a>
 <?php endforeach; ?>
 </div>
