@@ -1,4 +1,8 @@
 <?php
+if (isset($_GET['toko']) && strtolower(trim($_GET['toko'])) === 'pln') {
+header('Location: https://rdcmc.my.id/toko/pln.php', true, 302);
+exit;
+}
 if (!file_exists(__DIR__ . '/config.php')) {
 header('Location: install.php');
 exit;
