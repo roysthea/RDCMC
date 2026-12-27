@@ -288,32 +288,48 @@ html.dark-mode .,body.dark-mode .{background-image:url("data:image/svg+xml,%3Csv
   text-underline-offset: 2px;
 }
 
-/* Capsule lembut pada semua ikon kategori (kecuali 2 kartu spesial PayPal & QRIS) */
-.rd-cat-item {
-  padding: 8px 4px;
-  border-radius: 16px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
+/* Grid Kategori Atas (2x4) & Bawah (2x4) — capsule + monokrom polos seragam */
+.rd-cat-grid,
+.rd-fisik-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.rd-cat-item,
+.rd-fisik-item {
+  padding: 8px 4px !important;
+  border-radius: 16px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e5e7eb !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
   transition: transform 0.12s ease, background 0.15s ease;
 }
 
-.rd-cat-item:active {
+.rd-cat-item:active,
+.rd-fisik-item:active {
   transform: scale(0.97);
 }
 
-.dark-mode .rd-cat-item {
-  background: #1f1f23;
-  border-color: #323238;
+.dark-mode .rd-cat-item,
+.dark-mode .rd-fisik-item {
+  background: #1f1f23 !important;
+  border-color: #323238 !important;
 }
 
-/* Ikon monokrom polos tanpa warna untuk Produk Fisik (2x4) & kartu tambahan */
+/* Semua ikon Kategori Atas & Produk Fisik Bawah polos monokrom tanpa warna */
+.rd-cat-icon,
 .rd-ico-mono,
 .rd-fisik-thumb {
   background: #f3f4f6 !important;
   color: #374151 !important;
   border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 
+.dark-mode .rd-cat-icon,
 .dark-mode .rd-ico-mono,
 .dark-mode .rd-fisik-thumb {
   background: #27272a !important;
@@ -328,4 +344,78 @@ html.dark-mode .,body.dark-mode .{background-image:url("data:image/svg+xml,%3Csv
 
 .dark-mode .header-dasi {
   filter: brightness(0.88);
+}
+
+/* Override kuat: pastikan SEMUA ikon kategori atas [data-slug] & bawah tetap monokrom polos */
+.rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon,
+.rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon,
+.rd-home-main .rd-cat-grid .rd-cat-item.rd-cat-all .rd-cat-icon,
+.rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb {
+  background: #f3f4f6 !important;
+  background-image: none !important;
+  color: #374151 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon svg,
+.rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon svg,
+.rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb svg {
+  color: #374151 !important;
+}
+
+.dark-mode .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon,
+.dark-mode .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon,
+.dark-mode .rd-home-main .rd-cat-grid .rd-cat-item.rd-cat-all .rd-cat-icon,
+.dark-mode .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb {
+  background: #27272a !important;
+  background-image: none !important;
+  color: #e5e7eb !important;
+  border-color: #3f3f46 !important;
+  box-shadow: none !important;
+}
+
+.dark-mode .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon svg,
+.dark-mode .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon svg,
+.dark-mode .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb svg {
+  color: #e5e7eb !important;
+}
+
+/* Override kuat: ikon bagian tengah (Spesial cuma buat kamu) ikut monokrom polos */
+.rd-home-main .rd-special-grid .rd-special-card .rd-special-icon,
+.rd-home-main .rd-special-grid .rd-special-card .rd-ico-paypal,
+.rd-home-main .rd-special-grid .rd-special-card .rd-ico-qris,
+.rd-special-icon,
+.rd-ico-paypal,
+.rd-ico-qris {
+  background: #f3f4f6 !important;
+  background-image: none !important;
+  color: #374151 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.rd-home-main .rd-special-grid .rd-special-card .rd-special-icon svg {
+  color: #374151 !important;
+  stroke: #374151 !important;
+}
+
+.dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon,
+.dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-ico-paypal,
+.dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-ico-qris,
+.dark-mode .rd-special-icon,
+.dark-mode .rd-ico-paypal,
+.dark-mode .rd-ico-qris {
+  background: #27272a !important;
+  background-image: none !important;
+  color: #e5e7eb !important;
+  border-color: #3f3f46 !important;
+  box-shadow: none !important;
+}
+
+.dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon svg {
+  color: #e5e7eb !important;
+  stroke: #e5e7eb !important;
 }
