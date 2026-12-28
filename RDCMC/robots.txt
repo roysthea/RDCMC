@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Blok folder internal & halaman privat/admin
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /user/
+Disallow: /api/
+Disallow: /cek_update.php
+Disallow: /install.php
+Disallow: /config.php
+Disallow: /version.php
+
+Sitemap: https://rdcmc.my.id/sitemap.php

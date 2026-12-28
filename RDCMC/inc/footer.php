@@ -17,7 +17,7 @@
     <a class="rd-footer-center" href="<?= toko_url('all') ?>" aria-label="Buka Katalog <?= htmlspecialchars($siteTitle, ENT_QUOTES, 'UTF-8') ?>">
       <span class="rd-footer-rd-pill">
         <span class="rd-footer-rd-badge">
-          <img src="asset/icons/rd.png" alt="RD" />
+          <img src="/assets/icons/rd.png" alt="RD" />
         </span>
       </span>
     </a>
@@ -121,6 +121,6 @@ let searchKeyword = '';
 let selectedProduct = CATALOG[0] || null;
 let selectedPayment = 'PAYPAL_USD';
 </script>
-<script src="asset/app.js?v=20261222-v2"></script>
+<script src="/assets/js/app.js?v=20261222-v2"></script>
 </body>
 </html>

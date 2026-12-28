@@ -21,7 +21,7 @@ $hdrSaldoFmt = 'Rp ' . number_format($hdrSaldoIdr, 0, ',', '.');
 <div class="rd-hdr-inner">
 <div class="rd-hdr-top">
 <a class="rd-hdr-logo" href="<?= page_url('home') ?>" title="<?= htmlspecialchars($siteTitle ?? 'RDCMC', ENT_QUOTES, 'UTF-8') ?>">
-<img src="asset/icons/rd.png" alt="RD" width="22" height="22" style="width:22px;height:22px;object-fit:contain;border-radius:999px;display:block;"/>
+<img src="/assets/icons/rd.png" alt="RD" width="22" height="22" style="width:22px;height:22px;object-fit:contain;border-radius:999px;display:block;"/>
 <span class="rd-hdr-brand"><b>CMC</b></span>
 </a>
 <a class="rd-hdr-scan" href="<?= function_exists('toko_url') ? toko_url('all') : page_url('home') ?>" aria-label="Scan QR" title="Scan QR" style="background:transparent !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:4px 6px !important;">
@@ -126,14 +126,14 @@ title="<?= htmlspecialchars($firstDasi['title'], ENT_QUOTES, 'UTF-8') ?>">
 <?php
 if ($toko !== '') {
 if (!defined('RD_IN_INDEX')) define('RD_IN_INDEX', true);
-if ($toko === 'pulsa') { include __DIR__ . '/../toko/pulsa.php'; }
-elseif ($toko === 'data') { include __DIR__ . '/../toko/data.php'; }
-elseif ($toko === 'fisik' && (!empty($_GET['id']) || !empty($_GET['kat']))) { include __DIR__ . '/../toko/fisik.php'; }
+if ($toko === 'pulsa') { include __DIR__ . '/../toko/digital/pulsa.php'; }
+elseif ($toko === 'data') { include __DIR__ . '/../toko/digital/data.php'; }
+elseif ($toko === 'fisik' && (!empty($_GET['id']) || !empty($_GET['kat']))) { include __DIR__ . '/../toko/fisik/fisik.php'; }
 else { include __DIR__ . '/../toko/index.php'; }
 } else switch ($page) {
-case 'pulsa': include __DIR__ . '/../toko/pulsa.php'; break;
-case 'data': include __DIR__ . '/../toko/data.php'; break;
-case 'fisik': include __DIR__ . '/../toko/fisik.php'; break;
+case 'pulsa': include __DIR__ . '/../toko/digital/pulsa.php'; break;
+case 'data': include __DIR__ . '/../toko/digital/data.php'; break;
+case 'fisik': include __DIR__ . '/../toko/fisik/fisik.php'; break;
 case 'shop':
 case 'toko': include __DIR__ . '/../toko/index.php'; break;
 case 'blog': include __DIR__ . '/../blog/index.php'; break;
@@ -147,9 +147,11 @@ default:
 // Helper link langsung ke toko/<slug>.php jika file sudah tersedia
 $rdDirectUrl = function (string $slug, string $fallback) {
 $safeSlug = preg_replace('/[^a-z0-9_-]/i', '', $slug);
-if ($safeSlug !== '' && file_exists(__DIR__ . '/../toko/' . $safeSlug . '.php')) {
-return 'toko/' . $safeSlug . '.php';
-}
+foreach (['toko/digital/', 'toko/fisik/', 'toko/tools/', 'toko/'] as $dir) {
+    if ($safeSlug !== '' && file_exists(__DIR__ . '/../' . $dir . $safeSlug . '.php')) {
+      return $dir . $safeSlug . '.php';
+    }
+  }
 return $fallback;
 };
 

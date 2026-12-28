@@ -18,7 +18,7 @@ $searchVal  = trim($_GET['q'] ?? '');
 </a>
 <?php else: ?>
 <a class="rd-cap-brand" href="<?= function_exists('page_url') ? page_url('home') : 'index.php?page=home' ?>" title="ROYSTHEA DIGITAL">
-<img src="asset/icons/rd.png" alt="Logo RD" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{textContent:'RD'}));"/>
+<img src="/assets/icons/rd.png" alt="Logo RD" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{textContent:'RD'}));"/>
 </a>
 <?php endif; ?>
 <form class="rd-cap-search" action="index.php" method="get" onsubmit="if(typeof handleTopSearch==='function'){handleTopSearch(this.q.value);return false;}">

@@ -95,7 +95,7 @@ $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (stripos($host, 'rdcmc.my.id') !== false); // canonical produksi selalu HTTPS
 $scheme       = $isHttps ? 'https' : 'http';
 $scriptDir    = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-$assetRoot    = ($scriptDir !== '' && $scriptDir !== '.') ? $scriptDir . '/asset' : 'asset';
+$assetRoot    = '/assets';
 $detectedHome = $scheme . '://' . $host . ($scriptDir !== '' ? $scriptDir : '') . '/';
 $homepageUrl  = rtrim($detectedHome, '/') . '/';
 
@@ -261,7 +261,7 @@ $metaTitle = $isHomepage
 $metaDesc   = $cleanText($seoDesc !== '' ? $seoDesc : $roystheaVars['description']);
 $metaImage  = trim($seoImage !== '' ? $seoImage : $roystheaVars['cover']);
 if ($metaImage === '' || $metaImage === 'Cover') {
-    $metaImage = $homepageUrl . 'asset/icons/rd.png';
+    $metaImage = $homepageUrl . 'assets/icons/rd.png';
 } elseif (!preg_match('#^https?://#i', $metaImage)) {
     $metaImage = $homepageUrl . ltrim($metaImage, '/');
 }
@@ -294,8 +294,8 @@ document.documentElement.classList.add('dark-mode');
 <link rel="icon" sizes="32x32" type="image/png" href="<?= $h($favicon) ?>"/>
 <link rel="apple-touch-icon" sizes="180x180" href="<?= $h($favicon) ?>"/>
 <?php else: ?>
-<link rel="icon" type="image/png" href="<?= $h($homepageUrl . 'asset/icons/rd.png') ?>"/>
-<link rel="apple-touch-icon" href="<?= $h($homepageUrl . 'asset/icons/rd.png') ?>"/>
+<link rel="icon" type="image/png" href="<?= $h($homepageUrl . 'assets/icons/rd.png') ?>"/>
+<link rel="apple-touch-icon" href="<?= $h($homepageUrl . 'assets/icons/rd.png') ?>"/>
 <?php endif; ?>
 <!-- Theme Color -->
 <meta name="theme-color" content="<?= $h($roystheaVars['keycolor']) ?>"/>
@@ -347,7 +347,7 @@ document.documentElement.classList.add('dark-mode');
         'publisher'        => [
             '@type' => 'Organization',
             'name'  => $blogTitle,
-            'logo'  => ['@type' => 'ImageObject', 'url' => $homepageUrl . 'asset/icons/rd.png'],
+            'logo'  => ['@type' => 'ImageObject', 'url' => $homepageUrl . 'assets/icons/rd.png'],
         ],
     ];
     if ($articleMeta['datePublished'] !== '') {
@@ -384,92 +384,11 @@ document.documentElement.classList.add('dark-mode');
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" media="print" onload="if(media!='all')media='all'"/>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"/></noscript>
 <script src="https://cdn.jsdelivr.net/gh/fontawesome-icon/icon@main/new.js" defer></script>
-<!-- CSS Variabel Tema ROYSTHEA (TIDAK DIUBAH) -->
-<style>
-:root {
---rd-body: <?= $roystheaVars['body.background.color'] ?>;
---rd-body-color: <?= $roystheaVars['body.text.color'] ?>;
---rd-body-font: <?= $roystheaVars['body.text.font'] ?>;
---rd-header-svg: url("<?= $roystheaVars['header'] ?>");
---rd-header-dasi: url("<?= $roystheaVars['header.dasi'] ?>");
---rd-header-jass-fill: %23<?= $roystheaVars['fill'] ?>;
---rd-header-jass-stroke: %23<?= $roystheaVars['stroke'] ?>;
---rd-header-jass-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,2 C400,102 600,102 1000,2 L1000,100 L0,100 Z' fill='%23<?= $roystheaVars['fill'] ?>'/%3E%3Cpath d='M0,2 C400,102 600,102 1000,2' fill='none' stroke='%23<?= $roystheaVars['stroke'] ?>' stroke-width='4'/%3E%3C/svg%3E");
---rd-font-sans-serif: <?= $roystheaVars['body.text.family'] ?>;
---rd-body-bg: <?= $roystheaVars['body.background'] ?>;
---rd-primary: <?= $roystheaVars['keycolor'] ?>;
---rd-heading-color: <?= $roystheaVars['posts.title.color'] ?>;
---rd-heading-link: <?= $roystheaVars['posts.title.color'] ?>;
---rd-heading-hover: <?= $roystheaVars['keycolor'] ?>;
---rd-link-color: <?= $roystheaVars['body.link.color'] ?>;
---rd-link-hover: <?= $roystheaVars['body.hover.color'] ?>;
---rd-blockquote: <?= $roystheaVars['posts.text.color'] ?>;
---rd-btn-primary: <?= $roystheaVars['posts.icons.color'] ?>;
---rd-btn-primary-hover: <?= $roystheaVars['labels.background.color'] ?>;
---rd-btn-light-hover: <?= $roystheaVars['posts.title.color'] ?>;
---rd-border-light: <?= $roystheaVars['border.color'] ?>;
---rd-bg-light: #f3f7f9;
---rd-archive-bg: #fff;
---rd-nav-color: <?= $roystheaVars['tabs.color'] ?>;
---rd-nav-hover: <?= $roystheaVars['tabs.hover'] ?>;
---rd-nav-selected: <?= $roystheaVars['tabs.selected.color'] ?>;
---rd-dropdown-bg: <?= $roystheaVars['dropdown.bg'] ?>;
---rd-dropdown-color: <?= $roystheaVars['dropdown.color'] ?>;
---rd-dropdown-hover: <?= $roystheaVars['dropdown.hover'] ?>;
---rd-dropdown-selected: <?= $roystheaVars['dropdown.selected'] ?>;
---rd-header-bg: <?= $roystheaVars['header.bg'] ?>;
---rd-header-color: <?= $roystheaVars['header.color'] ?>;
---rd-header-border: <?= $roystheaVars['header.border'] ?>;
---rd-footer-bg: <?= $roystheaVars['footer.bg'] ?>;
---rd-footer-color: <?= $roystheaVars['footer.color'] ?>;
---rd-footer-link: <?= $roystheaVars['footer.link'] ?>;
---rd-footer-border: <?= $roystheaVars['footer.border'] ?>;
---rd-socket-bg: <?= $roystheaVars['socket.bg'] ?>;
---rd-socket-color: <?= $roystheaVars['socket.color'] ?>;
---rd-popup-bg: #fff;
-}
-.dark-mode {
---rd-body: #121212;
---rd-body-bg: #121212;
---rd-bg-light: #1e1e1e;
---rd-archive-bg: #1a1a1a;
---rd-popup-bg: #1a1a1a;
---rd-body-color: #e0e0e0;
---rd-heading-color: #ffffff;
---rd-heading-link: #ffffff;
---rd-blockquote: #b0b0b0;
---rd-header-bg: #1a1a1a;
---rd-header-color: #ffffff;
---rd-nav-color: #e0e0e0;
---rd-nav-hover: #bb86fc;
---rd-nav-selected: #bb86fc;
---rd-dropdown-bg: #242424;
---rd-dropdown-color: #ffffff;
---rd-dropdown-hover: #333333;
---rd-dropdown-selected: #bb86fc;
---rd-footer-bg: #1a1a1a;
---rd-footer-color: #b0b0b0;
---rd-footer-link: #ffffff;
---rd-socket-bg: #111111;
---rd-socket-color: #888888;
---rd-border-light: #2d2d2d;
---rd-header-border: #2d2d2d;
---rd-footer-border: #2d2d2d;
---rd-btn-primary: #bb86fc;
---rd-btn-primary-hover: #3700b3;
---rd-btn-light-hover: #ffffff;
---rd-primary: #bb86fc;
---rd-heading-hover: #bb86fc;
---rd-link-color: #bb86fc;
---rd-link-hover: #ffffff;
---rd-header-jass-fill: %231a1a1a;
---rd-header-jass-stroke: %232d2d2d;
---rd-header-jass-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,5 C400,60 600,60 1000,5 L1000,100 L0,100 Z' fill='%231a1a1a'/%3E%3Cpath d='M0,5 C400,60 600,60 1000,5' fill='none' stroke='%232d2d2d' stroke-width='4'/%3E%3C/svg%3E");
-}
-</style>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/roysthea-skin.css?v=20261227-v10"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/style.css?v=20261227-v10"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/extra.css?v=20261227-v10"/> 
+<!-- CSS Utama (berurutan: root -> skin -> style -> extra) -->
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/root.css?v=20261228"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/roysthea-skin.css?v=20261228"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/style.css?v=20261228"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/extra.css?v=20261228"/> 
 </head>
 <body class="d-block <?= $h($bodyClass) ?>">
 <script>

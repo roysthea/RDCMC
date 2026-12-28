@@ -9,7 +9,7 @@ $nominal = isset($_GET['nominal']) ? htmlspecialchars(trim($_GET['nominal']), EN
 $harga   = isset($_GET['harga'])   ? (int)$_GET['harga']   : 50000;
 $coret   = isset($_GET['coret'])   ? (int)$_GET['coret']   : 0;
 $admin   = isset($_GET['admin'])   ? (int)$_GET['admin']   : 1400;
-$kembali = isset($_GET['kembali']) ? htmlspecialchars(trim($_GET['kembali']), ENT_QUOTES, 'UTF-8') : 'pln.php';
+$kembali = isset($_GET['kembali']) ? htmlspecialchars(trim($_GET['kembali']), ENT_QUOTES, 'UTF-8') : 'digital/pln.php';
 
 $total = $harga + $admin;
 
