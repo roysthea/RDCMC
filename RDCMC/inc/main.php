@@ -146,13 +146,17 @@ case 'home':
 default:
 // Helper link langsung ke toko/<slug>.php jika file sudah tersedia
 $rdDirectUrl = function (string $slug, string $fallback) {
-$safeSlug = preg_replace('/[^a-z0-9_-]/i', '', $slug);
-foreach (['toko/digital/', 'toko/fisik/', 'toko/tools/', 'toko/'] as $dir) {
-    if ($safeSlug !== '' && file_exists(__DIR__ . '/../' . $dir . $safeSlug . '.php')) {
-      return $dir . $safeSlug . '.php';
+    $safeSlug = preg_replace('/[^a-z0-9_-]/i', '', $slug);
+    // File potongan (fragment) wajib lewat index.php supaya tidak HTTP 500
+    if (in_array(strtolower($safeSlug), ['pulsa', 'data', 'fisik'], true)) {
+        return $fallback;
     }
-  }
-return $fallback;
+    foreach (['toko/digital/', 'toko/fisik/', 'toko/tools/', 'toko/'] as $dir) {
+        if ($safeSlug !== '' && file_exists(__DIR__ . '/../' . $dir . $safeSlug . '.php')) {
+            return $dir . $safeSlug . '.php';
+        }
+    }
+    return $fallback;
 };
 
 // 1) Kategori Atas: tepat 2x4 (7 kategori -> toko/<slug>.php + 1 slot "Semua" -> index.php?toko=digital)
