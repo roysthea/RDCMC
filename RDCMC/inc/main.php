@@ -38,7 +38,7 @@ $hdrSaldoFmt = 'Rp ' . number_format($hdrSaldoIdr, 0, ',', '.');
 <div class="rd-hdr-member">
 <?php if ($hdrLoggedIn): ?>
 <div class="rd-hdr-user">
-<span aria-hidden="true">👤</span>
+<span aria-hidden="true">🚻</span>
 <span><?= htmlspecialchars($hdrUserRole . ' • ' . $hdrUserName, ENT_QUOTES, 'UTF-8') ?></span>
 </div>
 <div class="rd-hdr-balance">
@@ -83,28 +83,28 @@ $dasiItems = [
 ];
 $rdIsDirPage = in_array($toko, ['all', 'digital', 'fisik'], true) && empty($_GET['id']) && empty($_GET['kat']);
 if ($rdIsDirPage) {
-    if ($toko === 'digital') {
-        $dasiItems = [[
-            'icon'    => '⚡',
-            'title'   => 'Produk Digital (Non-Fisik)',
-            'excerpt' => 'Pulsa, paket data, e-wallet, token PLN, game, voucher & streaming.',
-            'url'     => toko_url('digital'),
-        ]];
-    } elseif ($toko === 'fisik') {
-        $dasiItems = [[
-            'icon'    => '📦',
-            'title'   => 'Produk Fisik & Perlengkapan HP',
-            'excerpt' => 'Charger, kabel data, headset, TWS, softcase, TG & lainnya.',
-            'url'     => toko_url('fisik'),
-        ]];
-    } else {
-        $dasiItems = [[
-            'icon'    => '📂',
-            'title'   => 'Semua Kategori & Layanan',
-            'excerpt' => '28 kategori lengkap: digital, PPOB & perlengkapan smartphone.',
-            'url'     => toko_url('all'),
-        ]];
-    }
+if ($toko === 'digital') {
+$dasiItems = [[
+'icon'    => '⚡',
+'title'   => 'Produk Digital (Non-Fisik)',
+'excerpt' => 'Pulsa, paket data, e-wallet, token PLN, game, voucher & streaming.',
+'url'     => toko_url('digital'),
+]];
+} elseif ($toko === 'fisik') {
+$dasiItems = [[
+'icon'    => '📦',
+'title'   => 'Produk Fisik & Perlengkapan HP',
+'excerpt' => 'Charger, kabel data, headset, TWS, softcase, TG & lainnya.',
+'url'     => toko_url('fisik'),
+]];
+} else {
+$dasiItems = [[
+'icon'    => '📂',
+'title'   => 'Semua Kategori & Layanan',
+'excerpt' => '28 kategori lengkap: digital, PPOB & perlengkapan smartphone.',
+'url'     => toko_url('all'),
+]];
+}
 }
 $firstDasi = $dasiItems[0];
 ?>
@@ -147,13 +147,12 @@ default:
 // Helper link langsung ke toko/<slug>.php jika file sudah tersedia
 // Helper link langsung ke toko/digital/<slug>.php (atau toko/fisik/<slug>.php)
 $rdDirectUrl = function (string $slug, string $fallback, string $folder = 'toko/digital/') {
-  $safeSlug = strtolower(preg_replace('/[^a-z0-9_-]/i', '', $slug));
-  if ($safeSlug === '' || $safeSlug === 'all' || $safeSlug === 'semua') {
-    return $fallback;
-  }
-  return rtrim($folder, '/') . '/' . $safeSlug . '.php';
+$safeSlug = strtolower(preg_replace('/[^a-z0-9_-]/i', '', $slug));
+if ($safeSlug === '' || $safeSlug === 'all' || $safeSlug === 'semua') {
+return $fallback;
+}
+return rtrim($folder, '/') . '/' . $safeSlug . '.php';
 };
-
 // 1) Kategori Atas: tepat 2x4 (7 kategori -> toko/<slug>.php + 1 slot "Semua" -> index.php?toko=digital)
 $defaultTiles = [
 ['slug' => 'pulsa',    'name' => 'Pulsa',    'url' => toko_url('pulsa')],
@@ -194,7 +193,6 @@ $gridCategories[] = [
 ];
 }
 }
-
 // 3) Kategori Bawah (Produk Fisik): tepat 2x4 (7 kategori -> toko/<slug>.php + "Semua" -> index.php?toko=fisik)
 $fisikCategories = [
 [
@@ -305,10 +303,10 @@ $fisikCategories = [
 </section>
 <!-- 4. Blok SEO ringkas + H1 beranda (monokrom, selaras desain aplikasi) -->
 <section class="rd-card" style="padding:14px 16px;">
-  <h1 style="margin:0 0 6px;font-size:14.5px;font-weight:800;line-height:1.35;color:inherit;">RDCMC &mdash; Pulsa, Paket Data, PPOB &amp; Perlengkapan Smartphone</h1>
-  <p style="margin:0;font-size:12.5px;line-height:1.55;opacity:0.82;">
-    Layanan transaksi <a href="<?= toko_url('digital') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">produk digital</a> seperti pulsa semua operator, paket data, e-wallet, token PLN, voucher game, hingga pembayaran tagihan BPJS, PDAM, internet, dan TV kabel dalam satu tempat. Tersedia juga katalog <a href="<?= toko_url('fisik') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">perlengkapan smartphone</a> (charger, kabel data, headset, TWS, softcase, TG, powerbank) serta panduan lengkap di <a href="<?= page_url('blog') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">blog RDCMC</a>.
-  </p>
+<h1 style="margin:0 0 6px;font-size:14.5px;font-weight:800;line-height:1.35;color:inherit;">RDCMC &mdash; Pulsa, Paket Data, PPOB &amp; Perlengkapan Smartphone</h1>
+<p style="margin:0;font-size:12.5px;line-height:1.55;opacity:0.82;">
+Layanan transaksi <a href="<?= toko_url('digital') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">produk digital</a> seperti pulsa semua operator, paket data, e-wallet, token PLN, voucher game, hingga pembayaran tagihan BPJS, PDAM, internet, dan TV kabel dalam satu tempat. Tersedia juga katalog <a href="<?= toko_url('fisik') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">perlengkapan smartphone</a> (charger, kabel data, headset, TWS, softcase, TG, powerbank) serta panduan lengkap di <a href="<?= page_url('blog') ?>" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">blog RDCMC</a>.
+</p>
 </section>
 <?php break; } ?>
 </main>
