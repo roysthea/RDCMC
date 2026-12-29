@@ -385,9 +385,9 @@ document.documentElement.classList.add('dark-mode');
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"/></noscript>
 <script src="https://cdn.jsdelivr.net/gh/fontawesome-icon/icon@main/new.js" defer></script>
 <!-- CSS Utama (3 file bersih: root -> style -> cs-pelengkap) -->
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/root.css?v=20261229"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/style.css?v=20261229"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/cs-pelengkap.css?v=20261229"/> 
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/variabel.css?v=20261229"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/mhe.css?v=20261229"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/pelengkap.css?v=20261229"/> 
 </head>
 <body class="d-block <?= $h($bodyClass) ?>">
 <script>
