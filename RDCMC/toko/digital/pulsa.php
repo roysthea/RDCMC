@@ -1,92 +1,78 @@
 <?php
-/**
- * toko/digital/pulsa.php — Halaman Beli Pulsa Mandiri (RDCMC)
- * Upload ke GitHub: roysthea/RDCMC -> RDCMC/toko/digital/pulsa.php
- * URL: https://rdcmc.my.id/toko/digital/pulsa.php
- *
- * Struktur: inc/header.php -> inc/topbar.php -> pita ungu .header-dasi + lengkungan .header-jass -> isi -> inc/footer.php
- * Palet warna: mengikuti assets/css/root.css & assets/css/roysthea-skin.css (tanpa hitam pekat #18181b)
- */
 declare(strict_types=1);
-
 $rootDir = dirname(__DIR__, 2);
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+session_start();
 }
 if (file_exists($rootDir . '/config.php')) {
-    require_once $rootDir . '/config.php';
+require_once $rootDir . '/config.php';
 }
-
 $settings = [];
 if (isset($pdo) && $pdo instanceof PDO) {
-    try {
-        foreach ($pdo->query("SELECT `key`, `value` FROM site_settings")->fetchAll(PDO::FETCH_ASSOC) as $row) {
-            $settings[$row['key']] = (string)$row['value'];
-        }
-    } catch (Throwable $e) {
-        // biarkan kosong jika tabel belum ada
-    }
+try {
+foreach ($pdo->query("SELECT `key`, `value` FROM site_settings")->fetchAll(PDO::FETCH_ASSOC) as $row) {
+$settings[$row['key']] = (string)$row['value'];
 }
-
+} catch (Throwable $e) {
+// biarkan kosong jika tabel belum ada
+}
+}
 $siteTitle = $settings['site_title'] ?? 'RDCMC';
 $siteDesc  = $settings['site_desc']  ?? 'Isi ulang pulsa semua operator instan, deteksi prefix otomatis, bayar QRIS/Tripay/PayPal.';
 $pageName  = 'Pulsa';
 $page      = 'pulsa';
 $toko      = 'pulsa';
 $bodyClass = 'roysthea-page rd-pulsa-page';
-
 if (!function_exists('page_url')) {
-    function page_url(string $p): string {
-        if ($p === 'home') return '/index.php';
-        return '/index.php?page=' . urlencode($p);
-    }
+function page_url(string $p): string {
+if ($p === 'home') return '/index.php';
+return '/index.php?page=' . urlencode($p);
+}
 }
 if (!function_exists('toko_url')) {
-    function toko_url(string $t): string {
-        if ($t === 'pulsa') return '/toko/digital/pulsa.php';
-        if ($t === 'pln')   return '/toko/digital/pln.php';
-        return '/index.php?toko=' . urlencode($t);
-    }
+function toko_url(string $t): string {
+if ($t === 'pulsa') return '/toko/digital/pulsa.php';
+if ($t === 'pln')   return '/toko/digital/pln.php';
+return '/index.php?toko=' . urlencode($t);
 }
-
+}
 // Data nominal pulsa: selalu GENAP (10 kartu = 5 baris x 2 kolom)
 $pulsaItems = [
-    ['code' => 'P5',   'label' => '5rb',   'masa' => '7 hari',  'price' => 6900],
-    ['code' => 'P10',  'label' => '10rb',  'masa' => '15 hari', 'price' => 12000],
-    ['code' => 'P12',  'label' => '12rb',  'masa' => '15 hari', 'price' => 13400],
-    ['code' => 'P15',  'label' => '15rb',  'masa' => '20 hari', 'price' => 16200],
-    ['code' => 'P20',  'label' => '20rb',  'masa' => '30 hari', 'price' => 21100],
-    ['code' => 'P25',  'label' => '25rb',  'masa' => '30 hari', 'price' => 26200],
-    ['code' => 'P30',  'label' => '30rb',  'masa' => '30 hari', 'price' => 31000],
-    ['code' => 'P40',  'label' => '40rb',  'masa' => '30 hari', 'price' => 41000],
-    ['code' => 'P50',  'label' => '50rb',  'masa' => '30 hari', 'price' => 50500],
-    ['code' => 'P100', 'label' => '100rb', 'masa' => '30 hari', 'price' => 99500],
+['code' => 'P5',   'label' => '5rb',   'masa' => '7 hari',  'price' => 6900],
+['code' => 'P10',  'label' => '10rb',  'masa' => '15 hari', 'price' => 12000],
+['code' => 'P12',  'label' => '12rb',  'masa' => '15 hari', 'price' => 13400],
+['code' => 'P15',  'label' => '15rb',  'masa' => '20 hari', 'price' => 16200],
+['code' => 'P20',  'label' => '20rb',  'masa' => '30 hari', 'price' => 21100],
+['code' => 'P25',  'label' => '25rb',  'masa' => '30 hari', 'price' => 26200],
+['code' => 'P30',  'label' => '30rb',  'masa' => '30 hari', 'price' => 31000],
+['code' => 'P40',  'label' => '40rb',  'masa' => '30 hari', 'price' => 41000],
+['code' => 'P50',  'label' => '50rb',  'masa' => '30 hari', 'price' => 50500],
+['code' => 'P100', 'label' => '100rb', 'masa' => '30 hari', 'price' => 99500],
 ];
-
 // Jika tabel products punya data kategori 'pulsa', pakai dari DB dan pastikan tetap genap
 if (isset($pdo) && $pdo instanceof PDO) {
-    try {
-        $stmt = $pdo->query("SELECT code, name, price_idr FROM products WHERE LOWER(category) = 'pulsa' ORDER BY price_idr ASC");
-        $rows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
-        if (count($rows) >= 2) {
-            $dbItems = [];
-            foreach ($rows as $r) {
-                $name = (string)($r['name'] ?? '');
-                $masa = '30 hari';
-                if (preg_match('/(\d+\s*hari)/i', $name, $m)) {
-                    $masa = strtolower($m[1]);
-                } elseif ((int)$r['price_idr'] <= 8000) {
-                    $masa = '7 hari';
-                } elseif ((int)$r['price_idr'] <= 15000) {
-                    $masa = '15 hari';
-                } elseif ((int)$r['price_idr'] <= 18000) {
-                    $masa = '20 hari';
-                }
-                $shortLabel = $name;
-                if (preg_match('/(\d+)\s*(?:000|rb|k)/i', $name, $ml)) {
-                    $shortLabel = $ml[1] . 'rb';
-                }
-                $dbItems[] = [
+try {
+$stmt = $pdo->query("SELECT code, name, price_idr FROM products WHERE LOWER(category) = 'pulsa' ORDER BY price_idr ASC");
+$rows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
+if (count($rows) >= 2) {
+$dbItems = [];
+foreach ($rows as $r) {
+$name = (string)($r['name'] ?? '');
+$masa = '30 hari';
+if (preg_match('/(\d+\s*hari)/i', $name, $m)) {
+$masa = strtolower($m[1]);
+} elseif ((int)$r['price_idr'] <= 8000) {
+$masa = '7 hari';
+} elseif ((int)$r['price_idr'] <= 15000) {
+$masa = '15 hari';
+} elseif ((int)$r['price_idr'] <= 18000) {
+$masa = '20 hari';
+}
+$shortLabel = $name;
+if (preg_match('/(\d+)\s*(?:000|rb|k)/i', $name, $ml)) {
+$shortLabel = $ml[1] . 'rb';
+}
+$dbItems[] = [
                     'code'  => (string)$r['code'],
                     'label' => $shortLabel,
                     'masa'  => $masa,
