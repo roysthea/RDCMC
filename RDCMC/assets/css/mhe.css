@@ -1081,111 +1081,97 @@ html.dark-mode .,body.dark-mode .{background-image:url("data:image/svg+xml,%3Csv
 }
 
 .rd-hdr-auth {
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
+font-size: 13px;
+font-weight: 700;
+color: #ffffff;
 }
-
 .rd-hdr-auth a {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+color: #ffffff;
+text-decoration: underline;
+text-underline-offset: 2px;
 }
-
 /* Grid Kategori Atas (2x4) & Bawah (2x4) — capsule + monokrom polos seragam */
 .rd-cat-grid,
 .rd-fisik-grid {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 8px !important;
+display: grid !important;
+grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+gap: 8px !important;
 }
-
 .rd-cat-item,
 .rd-fisik-item {
-  padding: 8px 4px !important;
-  border-radius: 16px !important;
-  background: #f8fafc !important;
-  border: 1px solid #e5e7eb !important;
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  transition: transform 0.12s ease, background 0.15s ease;
+padding: 8px 4px !important;
+border-radius: 16px !important;
+background: #f8fafc !important;
+border: 1px solid #e5e7eb !important;
+box-sizing: border-box !important;
+min-width: 0 !important;
+transition: transform 0.12s ease, background 0.15s ease;
 }
-
 .rd-cat-item:active,
 .rd-fisik-item:active {
-  transform: scale(0.97);
+transform: scale(0.97);
 }
-
 .dark-mode .rd-cat-item,
 .dark-mode .rd-fisik-item {
-  background: #1f1f23 !important;
-  border-color: #323238 !important;
+background: #1f1f23 !important;
+border-color: #323238 !important;
 }
-
 /* Semua ikon Kategori Atas & Produk Fisik Bawah polos monokrom tanpa warna */
 .rd-cat-icon,
 .rd-ico-mono,
 .rd-fisik-thumb {
-  background: #f3f4f6 !important;
-  color: #374151 !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
+background: #f3f4f6 !important;
+color: #374151 !important;
+border: 1px solid #e5e7eb !important;
+border-radius: 12px !important;
+box-shadow: none !important;
 }
-
 .dark-mode .rd-cat-icon,
 .dark-mode .rd-ico-mono,
 .dark-mode .rd-fisik-thumb {
-  background: #27272a !important;
-  color: #e5e7eb !important;
-  border-color: #3f3f46 !important;
+background: #27272a !important;
+color: #e5e7eb !important;
+border-color: #3f3f46 !important;
 }
-
 /* Redupkan sedikit header orange & pita ungu saat dark mode */
 .dark-mode #header {
-  filter: brightness(0.84) saturate(0.95);
+filter: brightness(0.84) saturate(0.95);
 }
-
 .dark-mode .header-dasi {
-  filter: brightness(0.88);
+filter: brightness(0.88);
 }
-
 /* Override kuat: pastikan SEMUA ikon kategori atas [data-slug] & bawah tetap monokrom polos */
 .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon,
 .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon,
 .rd-home-main .rd-cat-grid .rd-cat-item.rd-cat-all .rd-cat-icon,
 .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb {
-  background: #f3f4f6 !important;
-  background-image: none !important;
-  color: #374151 !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
+background: #f3f4f6 !important;
+background-image: none !important;
+color: #374151 !important;
+border: 1px solid #e5e7eb !important;
+border-radius: 12px !important;
+box-shadow: none !important;
 }
-
 .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon svg,
 .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon svg,
 .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb svg {
-  color: #374151 !important;
+color: #374151 !important;
 }
-
 .dark-mode .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon,
 .dark-mode .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon,
 .dark-mode .rd-home-main .rd-cat-grid .rd-cat-item.rd-cat-all .rd-cat-icon,
 .dark-mode .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb {
-  background: #27272a !important;
-  background-image: none !important;
-  color: #e5e7eb !important;
-  border-color: #3f3f46 !important;
-  box-shadow: none !important;
+background: #27272a !important;
+background-image: none !important;
+color: #e5e7eb !important;
+border-color: #3f3f46 !important;
+box-shadow: none !important;
 }
-
 .dark-mode .rd-home-main .rd-cat-grid .rd-cat-item .rd-cat-icon svg,
 .dark-mode .rd-home-main .rd-cat-grid .rd-cat-item[data-slug] .rd-cat-icon svg,
 .dark-mode .rd-home-main .rd-fisik-grid .rd-fisik-item .rd-fisik-thumb svg {
-  color: #e5e7eb !important;
+color: #e5e7eb !important;
 }
-
 /* Override kuat: ikon bagian tengah (Spesial cuma buat kamu) ikut monokrom polos */
 .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon,
 .rd-home-main .rd-special-grid .rd-special-card .rd-ico-paypal,
@@ -1193,33 +1179,30 @@ html.dark-mode .,body.dark-mode .{background-image:url("data:image/svg+xml,%3Csv
 .rd-special-icon,
 .rd-ico-paypal,
 .rd-ico-qris {
-  background: #f3f4f6 !important;
-  background-image: none !important;
-  color: #374151 !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
+background: #f3f4f6 !important;
+background-image: none !important;
+color: #374151 !important;
+border: 1px solid #e5e7eb !important;
+border-radius: 12px !important;
+box-shadow: none !important;
 }
-
 .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon svg {
-  color: #374151 !important;
-  stroke: #374151 !important;
+color: #374151 !important;
+stroke: #374151 !important;
 }
-
 .dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon,
 .dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-ico-paypal,
 .dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-ico-qris,
 .dark-mode .rd-special-icon,
 .dark-mode .rd-ico-paypal,
 .dark-mode .rd-ico-qris {
-  background: #27272a !important;
-  background-image: none !important;
-  color: #e5e7eb !important;
-  border-color: #3f3f46 !important;
-  box-shadow: none !important;
+background: #27272a !important;
+background-image: none !important;
+color: #e5e7eb !important;
+border-color: #3f3f46 !important;
+box-shadow: none !important;
 }
-
 .dark-mode .rd-home-main .rd-special-grid .rd-special-card .rd-special-icon svg {
-  color: #e5e7eb !important;
-  stroke: #e5e7eb !important;
+color: #e5e7eb !important;
+stroke: #e5e7eb !important;
 }
