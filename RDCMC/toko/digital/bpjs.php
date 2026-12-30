@@ -7,12 +7,11 @@
  * Menggunakan CSS inc/head.php (root.css, style.css, cs-pelengkap.css) — tanpa inline style.
  */
 declare(strict_types=1);
-
 $isStandalone = !defined('RD_IN_INDEX');
 if ($isStandalone) {
-    $rootDir = dirname(__DIR__, 2);
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+$rootDir = dirname(__DIR__, 2);
+if (session_status() === PHP_SESSION_NONE) {
+session_start();
     }
     if (file_exists($rootDir . '/config.php')) {
         require_once $rootDir . '/config.php';
@@ -89,29 +88,27 @@ if (isset($pdo) && $pdo instanceof PDO) {
 }
 
 $presetTarget = trim((string)($_GET['no'] ?? ''));
-
 if ($isStandalone) {
-    include $rootDir . '/inc/head.php';
-    include $rootDir . '/inc/topbar.php';
-    echo '<div class="header-dasi"><div class="rd-dasi-head"><div class="rd-dasi-title">Bayar Iuran BPJS</div><p class="rd-dasi-excerpt">Masukkan nomor VA keluarga, pilih periode bulan, langsung bayar.</p></div></div>';
-    echo '<div class="header-jass" aria-hidden="true"></div>';
-    echo '<main class="mp-container rd-home-main">';
+include $rootDir . '/inc/head.php';
+include $rootDir . '/inc/topbar.php';
+echo '<div class="header-dasi"><div class="rd-dasi-head"><div class="rd-dasi-title">Bayar Iuran BPJS</div><p class="rd-dasi-excerpt">Masukkan nomor VA keluarga, pilih periode bulan, langsung bayar.</p></div></div>';
+echo '<div class="header-jass" aria-hidden="true"></div>';
+echo '<main class="mp-container rd-home-main">';
 }
 ?>
 <div class="gp-wrap">
-  <div class="gp-topbar">
-    <div class="gp-topbar-left">
-      <a class="gp-back" href="/index.php" title="Kembali ke Beranda">&larr;</a>
-      <h1 class="gp-title">BPJS Kesehatan</h1>
-    </div>
-    <a class="gp-pill-btn" href="/index.php?toko=all">Semua Toko</a>
-  </div>
-
-  <div class="gp-card">
-      <div class="gp-recent-title">Pilih Layanan</div>
-      <div class="gp-recent-row" id="rdProviderRow">
-        <?php foreach ($pageProviders as $pk => $pv): ?>
-          <button type="button"
+<div class="gp-topbar">
+<div class="gp-topbar-left">
+<a class="gp-back" href="/index.php" title="Kembali ke Beranda">&larr;</a>
+<h1 class="gp-title">BPJS Kesehatan</h1>
+</div>
+<a class="gp-pill-btn" href="/index.php?toko=all">Semua Toko</a>
+</div>
+<div class="gp-card">
+<div class="gp-recent-title">Pilih Layanan</div>
+<div class="gp-recent-row" id="rdProviderRow">
+<?php foreach ($pageProviders as $pk => $pv): ?>
+<button type="button"
                   class="gp-recent-pill <?= $selectedProv === $pk ? 'rd-btn-primary' : '' ?>"
                   data-prov="<?= htmlspecialchars($pk, ENT_QUOTES, 'UTF-8') ?>"
                   data-prov-name="<?= htmlspecialchars($pv, ENT_QUOTES, 'UTF-8') ?>">
