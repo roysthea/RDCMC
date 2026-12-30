@@ -387,7 +387,7 @@ document.documentElement.classList.add('dark-mode');
 <!-- CSS Utama (3 file bersih: root -> style -> cs-pelengkap) -->
 <link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/variabel.css?v=20261230"/>
 <link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/mhe.css?v=20261230"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/pelengkap.css?v=20261230"/> 
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/pelengkap.css?v=20261231"/> 
 </head>
 <body class="d-block <?= $h($bodyClass) ?>">
 <script>
