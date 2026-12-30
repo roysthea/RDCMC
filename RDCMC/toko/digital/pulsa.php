@@ -44,7 +44,6 @@ return in_array($tk, $direct, true) ? '/toko/digital/' . $tk . '.php' : '/index.
 }
 $pageProviders = [];
 $selectedProv = '';
-
 // Nominal default selalu GENAP (2 kolom)
 $pageItems = [
 ['code' => 'P5', 'label' => '5rb', 'note' => '7 hari', 'price' => 6900, 'usd' => '0.43'],
@@ -58,7 +57,6 @@ $pageItems = [
 ['code' => 'P50', 'label' => '50rb', 'note' => '30 hari', 'price' => 50500, 'usd' => '3.16'],
 ['code' => 'P100', 'label' => '100rb', 'note' => '30 hari', 'price' => 99500, 'usd' => '6.22'],
 ];
-
 // Ambil dari DB products jika tersedia, tetap dijaga genap
 if (isset($pdo) && $pdo instanceof PDO) {
 try {
@@ -121,7 +119,6 @@ placeholder="08xxxxxxxxxx" value="<?= htmlspecialchars($presetTarget, ENT_QUOTES
 <span>Isi</span>
 </button>
 </div>
-
 <a class="gp-postpaid" href="/toko/digital/data.php">
 <span>Butuh paket data atau kuota? Klik di sini</span>
 <span aria-hidden="true">&rarr;</span>
@@ -132,7 +129,6 @@ placeholder="08xxxxxxxxxx" value="<?= htmlspecialchars($presetTarget, ENT_QUOTES
 Deteksi otomatis provider &bull; Bayar via QRIS / Tripay (IDR) atau PayPal (USD)
 </div>
 </div>
-
 <div class="gp-nom-grid" id="rdNomGrid">
 <?php foreach ($pageItems as $item): ?>
 <button type="button" class="gp-nom-card"
@@ -149,7 +145,6 @@ data-price="<?= (int)$item['price'] ?>">
 <?php endforeach; ?>
 </div>
 </div>
-
 <script>
 (function () {
 const input = document.getElementById('rdTargetInput');
