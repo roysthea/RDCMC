@@ -43,11 +43,11 @@ return in_array($tk, $direct, true) ? '/toko/digital/' . $tk . '.php' : '/index.
 }
 }
 $pageProviders = [
-    'gplay' => 'Google Play',
-    'steam' => 'Steam',
-    'spotify' => 'Spotify',
-    'netflix' => 'Netflix',
-    'alfamart' => 'Alfamart',
+'gplay' => 'Google Play',
+'steam' => 'Steam',
+'spotify' => 'Spotify',
+'netflix' => 'Netflix',
+'alfamart' => 'Alfamart',
 ];
 $selectedProv = strtolower(trim((string)($_GET['p'] ?? 'gplay')));
 if (!isset($pageProviders[$selectedProv])) { $selectedProv = 'gplay'; }
@@ -118,7 +118,6 @@ data-prov-name="<?= htmlspecialchars($pv, ENT_QUOTES, 'UTF-8') ?>">
 </button>
 <?php endforeach; ?>
 </div>
-
 <div class="gp-phone-row">
 <div class="gp-phone-box">
 <div class="gp-phone-fields">
@@ -163,7 +162,6 @@ data-price="<?= (int)$item['price'] ?>">
 <?php endforeach; ?>
 </div>
 </div>
-
 <script>
 (function () {
 const input = document.getElementById('rdTargetInput');
