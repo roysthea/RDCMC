@@ -1,0 +1,36 @@
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.mp-container,
+.gp-wrap,
+.gp-card,
+.gp-phone-row,
+.gp-phone-box,
+.gp-phone-fields,
+.gp-recent-row {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.gp-wrap {
+  max-width: 480px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+.gp-card {
+  overflow: hidden;
+}
+.gp-recent-row {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gp-recent-row::-webkit-scrollbar {
+  display: none;
+}
+.gp-recent-pill {
+  flex-shrink: 0;
+}
