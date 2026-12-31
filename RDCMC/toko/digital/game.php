@@ -95,7 +95,7 @@ if (isset($pdo) && $pdo instanceof PDO) {
 $presetTarget = trim((string)($_GET['no'] ?? ''));
 
 if ($isStandalone) {
-    include $rootDir . '/inc/head.php';
+    include $rootDir . '/inc/header.php';
     include $rootDir . '/inc/topbar.php';
     echo '<div class="header-dasi"><div class="rd-dasi-head"><div class="rd-dasi-title">Top-Up Voucher & Game</div><p class="rd-dasi-excerpt">Mobile Legends, Free Fire, PUBG, Valorant, hingga Genshin Impact.</p></div></div>';
     echo '<div class="header-jass" aria-hidden="true"></div>';
