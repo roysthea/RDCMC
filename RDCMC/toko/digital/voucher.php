@@ -90,7 +90,7 @@ $pageItems = $dbItems;
 }
 $presetTarget = trim((string)($_GET['no'] ?? ''));
 if ($isStandalone) {
-include $rootDir . '/inc/head.php';
+include $rootDir . '/inc/header.php';
 include $rootDir . '/inc/topbar.php';
 echo '<div class="header-dasi"><div class="rd-dasi-head"><div class="rd-dasi-title">Voucher Digital & Streaming</div><p class="rd-dasi-excerpt">Google Play, Steam, Spotify, Netflix, dan voucher belanja digital.</p></div></div>';
 echo '<div class="header-jass" aria-hidden="true"></div>';
