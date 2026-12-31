@@ -136,7 +136,7 @@ if (isset($pdo) && $pdo instanceof PDO) {
 $presetTarget = trim((string)($_GET['no'] ?? ''));
 
 if ($isStandalone) {
-    include $rootDir . '/inc/head.php';
+    include $rootDir . '/inc/header.php';
     include $rootDir . '/inc/topbar.php';
     echo '<div class="header-dasi rd-sampul-hero" style="background-image:url(\'' . htmlspecialchars($rdSampul, ENT_QUOTES, 'UTF-8') . '\');">'
        . '<div class="rd-dasi-head">'
