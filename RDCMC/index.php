@@ -81,7 +81,7 @@ foreach (glob(__DIR__ . '/assets/iconsvg/*.svg') ?: [] as $svgFile) {
     $slug = pathinfo($svgFile, PATHINFO_FILENAME);
     $catIcons[$slug] = trim((string)file_get_contents($svgFile));
 }
-include __DIR__ . '/inc/head.php';
+include __DIR__ . '/inc/header.php';
 include __DIR__ . '/inc/topbar.php';
 include __DIR__ . '/inc/main.php';
 include __DIR__ . '/inc/footer.php';
