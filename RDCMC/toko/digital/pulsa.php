@@ -138,7 +138,7 @@ $presetTarget = trim((string)($_GET['no'] ?? ''));
 if ($isStandalone) {
     include $rootDir . '/inc/header.php';
     include $rootDir . '/inc/topbar.php';
-    echo '<div class="header-dasi rd-sampul-hero" style="background-image:url(\'' . htmlspecialchars($rdSampul, ENT_QUOTES, 'UTF-8') . '\');">'
+    echo '<div class="header-dasi">'
        . '<div class="rd-dasi-head">'
        . '<div class="rd-dasi-title">Pulsa All Operator</div>'
        . '<p class="rd-dasi-excerpt">Isi ulang pulsa instan semua operator, proses otomatis 24 jam.</p>'
