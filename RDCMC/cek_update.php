@@ -1,6 +1,5 @@
 <?php
 declare(strict_types=1);
-
 // Ganti kunci ini sebelum upload ke hosting!
 const UPDATE_KEY     = 'roysthea77';
 const GH_USER        = 'roysthea';
@@ -9,166 +8,143 @@ const GH_BRANCH      = 'main';
 const GH_SUBFOLDER   = 'RDCMC/';
 const VERSION_JSON   = 'https://raw.githubusercontent.com/' . GH_USER . '/' . GH_REPO . '/' . GH_BRANCH . '/version.json';
 const FALLBACK_ZIP   = 'https://codeload.github.com/' . GH_USER . '/' . GH_REPO . '/zip/refs/heads/' . GH_BRANCH;
-
 const PROTECTED_FILES = [
-    'config.php',
-    'cek_update.php',
-    '.htaccess',
+'config.php',
+'cek_update.php',
+'.htaccess',
 ];
-
 session_start();
-
 $sessionAdmin = (isset($_SESSION['role']) && $_SESSION['role'] === 'admin');
 $providedKey  = isset($_REQUEST['key']) ? (string)$_REQUEST['key'] : '';
 $keyValid     = (UPDATE_KEY !== '' && UPDATE_KEY !== 'ganti-dengan-pin-rahasia-rdcmc' && hash_equals(UPDATE_KEY, $providedKey));
-
 if (!$sessionAdmin && !$keyValid) {
-    http_response_code(403);
-    header('Content-Type: text/html; charset=utf-8');
-    echo '<h3>403 Forbidden</h3><p>Ganti <code>UPDATE_KEY</code> di <code>cek_update.php</code> dan akses dengan <code>?key=KUNCI_KAMU</code>, atau login sebagai Admin terlebih dahulu.</p>';
-    exit;
+http_response_code(403);
+header('Content-Type: text/html; charset=utf-8');
+echo '<h3>403 Forbidden</h3><p>Ganti <code>UPDATE_KEY</code> di <code>cek_update.php</code> dan akses dengan <code>?key=KUNCI_KAMU</code>, atau login sebagai Admin terlebih dahulu.</p>';
+exit;
 }
-
 $rootDir = realpath(__DIR__) ?: __DIR__;
-
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
-    || (isset($_SERVER['HTTP_CF_VISITOR']) && strpos((string)$_SERVER['HTTP_CF_VISITOR'], '"scheme":"https"') !== false);
-
+|| (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+|| (isset($_SERVER['HTTP_CF_VISITOR']) && strpos((string)$_SERVER['HTTP_CF_VISITOR'], '"scheme":"https"') !== false);
 function http_get(string $url, int $timeout = 45): array
 {
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_MAXREDIRS      => 5,
-            CURLOPT_TIMEOUT        => $timeout,
-            CURLOPT_CONNECTTIMEOUT => 15,
-            CURLOPT_USERAGENT      => 'RDCMC-Updater/1.0 (+https://rdcmc.my.id)',
-            CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_HTTPHEADER     => ['Cache-Control: no-cache'],
-        ]);
-        $body = curl_exec($ch);
-        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $err  = curl_error($ch);
-        curl_close($ch);
-        if ($body !== false && $code >= 200 && $code < 300) {
-            return ['ok' => true, 'code' => $code, 'body' => $body, 'error' => ''];
-        }
-        return ['ok' => false, 'code' => $code, 'body' => '', 'error' => $err ?: "HTTP {$code}"];
-    }
-
-    if (ini_get('allow_url_fopen')) {
-        $ctx = stream_context_create([
-            'http' => [
-                'timeout' => $timeout,
-                'header'  => "User-Agent: RDCMC-Updater/1.0\r\nCache-Control: no-cache\r\n",
-            ],
-        ]);
-        $body = @file_get_contents($url, false, $ctx);
-        if ($body !== false) {
-            return ['ok' => true, 'code' => 200, 'body' => $body, 'error' => ''];
-        }
-    }
-
-    return ['ok' => false, 'code' => 0, 'body' => '', 'error' => 'cURL dan allow_url_fopen tidak tersedia.'];
+if (function_exists('curl_init')) {
+$ch = curl_init($url);
+curl_setopt_array($ch, [
+CURLOPT_RETURNTRANSFER => true,
+CURLOPT_FOLLOWLOCATION => true,
+CURLOPT_MAXREDIRS      => 5,
+CURLOPT_TIMEOUT        => $timeout,
+CURLOPT_CONNECTTIMEOUT => 15,
+CURLOPT_USERAGENT      => 'RDCMC-Updater/1.0 (+https://rdcmc.my.id)',
+CURLOPT_SSL_VERIFYPEER => true,
+CURLOPT_HTTPHEADER     => ['Cache-Control: no-cache'],
+]);
+$body = curl_exec($ch);
+$code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$err  = curl_error($ch);
+curl_close($ch);
+if ($body !== false && $code >= 200 && $code < 300) {
+return ['ok' => true, 'code' => $code, 'body' => $body, 'error' => ''];
 }
-
+return ['ok' => false, 'code' => $code, 'body' => '', 'error' => $err ?: "HTTP {$code}"];
+}
+if (ini_get('allow_url_fopen')) {
+$ctx = stream_context_create([
+'http' => [
+'timeout' => $timeout,
+'header'  => "User-Agent: RDCMC-Updater/1.0\r\nCache-Control: no-cache\r\n",
+],
+]);
+$body = @file_get_contents($url, false, $ctx);
+if ($body !== false) {
+return ['ok' => true, 'code' => 200, 'body' => $body, 'error' => ''];
+}
+}
+return ['ok' => false, 'code' => 0, 'body' => '', 'error' => 'cURL dan allow_url_fopen tidak tersedia.'];
+}
 $localVersion = 'Belum terpasang';
 $versionFile  = $rootDir . '/version.php';
 if (is_file($versionFile)) {
-    $vContent = (string)file_get_contents($versionFile);
-    if (preg_match('/(?:APP_VERSION|\$app_version|\$version)\s*[=,]?\s*[\'"]([^\'"]+)[\'"]/i', $vContent, $m)) {
-        $localVersion = $m[1];
-    }
+$vContent = (string)file_get_contents($versionFile);
+if (preg_match('/(?:APP_VERSION|\$app_version|\$version)\s*[=,]?\s*[\'"]([^\'"]+)[\'"]/i', $vContent, $m)) {
+$localVersion = $m[1];
 }
-
+}
 $remoteMeta  = null;
 $remoteError = '';
 $verResp     = http_get(VERSION_JSON . '?t=' . time(), 20);
 if ($verResp['ok']) {
-    $decoded = json_decode($verResp['body'], true);
-    if (is_array($decoded)) {
-        $remoteMeta = $decoded;
-    } else {
-        $remoteError = 'Format version.json tidak valid.';
-    }
+$decoded = json_decode($verResp['body'], true);
+if (is_array($decoded)) {
+$remoteMeta = $decoded;
 } else {
-    $remoteError = $verResp['error'];
+$remoteError = 'Format version.json tidak valid.';
 }
-
+} else {
+$remoteError = $verResp['error'];
+}
 $log = [];
 $updateSuccess = null;
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['act']) && $_POST['act'] === 'auto_update') {
-    if (!class_exists('ZipArchive')) {
-        $updateSuccess = false;
-        $log[] = 'GAGAL: Ekstensi PHP ZipArchive tidak aktif.';
-    } else {
-        $downloadUrl = (!empty($remoteMeta['download_url']) && is_string($remoteMeta['download_url']))
-            ? $remoteMeta['download_url']
-            : FALLBACK_ZIP;
-
-        $log[] = 'Mengunduh ZIP dari: ' . $downloadUrl;
-        $zipResp = http_get($downloadUrl, 90);
-
-        if (!$zipResp['ok'] && $downloadUrl !== FALLBACK_ZIP) {
-            $log[] = 'Gagal dari download_url (' . $zipResp['error'] . '), mencoba URL fallback...';
-            $zipResp = http_get(FALLBACK_ZIP, 90);
-        }
-
-        if (!$zipResp['ok'] || strlen($zipResp['body']) < 1000) {
-            $updateSuccess = false;
-            $log[] = 'GAGAL mengunduh ZIP: ' . ($zipResp['error'] ?: 'File kosong/terlalu kecil.');
-        } else {
-            $tmpZip = sys_get_temp_dir() . '/rdcmc_update_' . uniqid('', true) . '.zip';
-            if (@file_put_contents($tmpZip, $zipResp['body']) === false) {
-                $tmpZip = $rootDir . '/_tmp_rdcmc_' . uniqid('', true) . '.zip';
-                file_put_contents($tmpZip, $zipResp['body']);
-            }
-
-            $zip = new ZipArchive();
-            if ($zip->open($tmpZip) !== true) {
-                $updateSuccess = false;
-                $log[] = 'GAGAL membuka arsip ZIP.';
-            } else {
-                $updated = 0;
-                $skipped = 0;
-
-                for ($i = 0; $i < $zip->numFiles; $i++) {
-                    $entry = $zip->getNameIndex($i);
-                    if ($entry === false) {
-                        continue;
-                    }
-
-                    $norm = str_replace('\\', '/', $entry);
-                    if (!preg_match('#^[^/]+/' . preg_quote(GH_SUBFOLDER, '#') . '(.*)$#', $norm, $m)) {
-                        continue;
-                    }
-
-                    $relPath = ltrim($m[1], '/');
-                    if ($relPath === '' || str_contains($relPath, '..')) {
-                        continue;
-                    }
-
-                    if (str_ends_with($relPath, '/')) {
-                        $dirTarget = $rootDir . '/' . rtrim($relPath, '/');
-                        if (!is_dir($dirTarget)) {
-                            @mkdir($dirTarget, 0755, true);
-                        }
-                        continue;
-                    }
-
-                    if (in_array(strtolower($relPath), PROTECTED_FILES, true)) {
-                        $skipped++;
-                        continue;
-                    }
-
-                    $targetPath = $rootDir . '/' . $relPath;
-                    $targetDir  = dirname($targetPath);
-                    if (!is_dir($targetDir)) {
-                        @mkdir($targetDir, 0755, true);
+if (!class_exists('ZipArchive')) {
+$updateSuccess = false;
+$log[] = 'GAGAL: Ekstensi PHP ZipArchive tidak aktif.';
+} else {
+$downloadUrl = (!empty($remoteMeta['download_url']) && is_string($remoteMeta['download_url']))
+? $remoteMeta['download_url']
+: FALLBACK_ZIP;
+$log[] = 'Mengunduh ZIP dari: ' . $downloadUrl;
+$zipResp = http_get($downloadUrl, 90);
+if (!$zipResp['ok'] && $downloadUrl !== FALLBACK_ZIP) {
+$log[] = 'Gagal dari download_url (' . $zipResp['error'] . '), mencoba URL fallback...';
+$zipResp = http_get(FALLBACK_ZIP, 90);
+}
+if (!$zipResp['ok'] || strlen($zipResp['body']) < 1000) {
+$updateSuccess = false;
+$log[] = 'GAGAL mengunduh ZIP: ' . ($zipResp['error'] ?: 'File kosong/terlalu kecil.');
+} else {
+$tmpZip = sys_get_temp_dir() . '/rdcmc_update_' . uniqid('', true) . '.zip';
+if (@file_put_contents($tmpZip, $zipResp['body']) === false) {
+$tmpZip = $rootDir . '/_tmp_rdcmc_' . uniqid('', true) . '.zip';
+file_put_contents($tmpZip, $zipResp['body']);
+}
+$zip = new ZipArchive();
+if ($zip->open($tmpZip) !== true) {
+$updateSuccess = false;
+$log[] = 'GAGAL membuka arsip ZIP.';
+} else {
+$updated = 0;
+$skipped = 0;
+for ($i = 0; $i < $zip->numFiles; $i++) {
+$entry = $zip->getNameIndex($i);
+if ($entry === false) {
+continue;
+}
+$norm = str_replace('\\', '/', $entry);
+if (!preg_match('#^[^/]+/' . preg_quote(GH_SUBFOLDER, '#') . '(.*)$#', $norm, $m)) {
+continue;
+}
+$relPath = ltrim($m[1], '/');
+if ($relPath === '' || str_contains($relPath, '..')) {
+continue;
+}
+if (str_ends_with($relPath, '/')) {
+$dirTarget = $rootDir . '/' . rtrim($relPath, '/');
+if (!is_dir($dirTarget)) {
+@mkdir($dirTarget, 0755, true);
+}
+continue;
+}
+if (in_array(strtolower($relPath), PROTECTED_FILES, true)) {
+$skipped++;
+continue;
+}
+$targetPath = $rootDir . '/' . $relPath;
+$targetDir  = dirname($targetPath);
+if (!is_dir($targetDir)) {
+@mkdir($targetDir, 0755, true);
                     }
 
                     $data = $zip->getFromIndex($i);
