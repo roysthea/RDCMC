@@ -145,55 +145,48 @@ $targetPath = $rootDir . '/' . $relPath;
 $targetDir  = dirname($targetPath);
 if (!is_dir($targetDir)) {
 @mkdir($targetDir, 0755, true);
-                    }
-
-                    $data = $zip->getFromIndex($i);
-                    if ($data !== false && @file_put_contents($targetPath, $data) !== false) {
-                        $updated++;
-                    } else {
-                        $log[] = 'Gagal menulis: ' . $relPath;
-                    }
-                }
-
-                $zip->close();
-                @unlink($tmpZip);
-
-                if (!empty($remoteMeta['version'])) {
-                    $newVer  = preg_replace('/[^0-9A-Za-z._-]/', '', (string)$remoteMeta['version']);
-                    $newDate = preg_replace('/[^0-9-]/', '', (string)($remoteMeta['released'] ?? date('Y-m-d')));
-                    $phpVer  = "<?php\n"
-                             . "if (!defined('APP_VERSION')) define('APP_VERSION', '" . $newVer . "');\n"
-                             . "if (!defined('APP_RELEASED')) define('APP_RELEASED', '" . $newDate . "');\n"
-                             . "\$app_version = '" . $newVer . "';\n";
-                    @file_put_contents($versionFile, $phpVer);
-                    $localVersion = $newVer;
-                    $log[] = 'version.php diperbarui ke v' . $newVer . ' (' . $newDate . ').';
-                }
-
-                $updateSuccess = true;
-                $log[] = "SELESAI: {$updated} file diperbarui, {$skipped} file terproteksi dilewati.";
-            }
-
-            if (is_file($tmpZip)) {
-                @unlink($tmpZip);
-            }
-        }
-    }
 }
-
+$data = $zip->getFromIndex($i);
+if ($data !== false && @file_put_contents($targetPath, $data) !== false) {
+$updated++;
+} else {
+$log[] = 'Gagal menulis: ' . $relPath;
+}
+}
+$zip->close();
+@unlink($tmpZip);
+if (!empty($remoteMeta['version'])) {
+$newVer  = preg_replace('/[^0-9A-Za-z._-]/', '', (string)$remoteMeta['version']);
+$newDate = preg_replace('/[^0-9-]/', '', (string)($remoteMeta['released'] ?? date('Y-m-d')));
+$phpVer  = "<?php\n"
+. "if (!defined('APP_VERSION')) define('APP_VERSION', '" . $newVer . "');\n"
+. "if (!defined('APP_RELEASED')) define('APP_RELEASED', '" . $newDate . "');\n"
+. "\$app_version = '" . $newVer . "';\n";
+@file_put_contents($versionFile, $phpVer);
+$localVersion = $newVer;
+$log[] = 'version.php diperbarui ke v' . $newVer . ' (' . $newDate . ').';
+}
+$updateSuccess = true;
+$log[] = "SELESAI: {$updated} file diperbarui, {$skipped} file terproteksi dilewati.";
+}
+if (is_file($tmpZip)) {
+@unlink($tmpZip);
+}
+}
+}
+}
 function h(string $s): string
 {
-    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
-
 $envChecks = [
-    'PHP Version'    => PHP_VERSION,
-    'ZipArchive'     => class_exists('ZipArchive') ? 'AKTIF' : 'TIDAK AKTIF',
-    'cURL'           => function_exists('curl_init') ? 'AKTIF' : 'TIDAK AKTIF',
-    'allow_url_fopen'=> ini_get('allow_url_fopen') ? 'ON' : 'OFF',
-    'Folder Writable'=> is_writable($rootDir) ? 'YA' : 'TIDAK',
-    'HTTPS Proxy'    => $isHttps ? 'AKTIF (Cloudflare)' : 'HTTP',
-    'GitHub JSON'    => $remoteMeta !== null ? 'HTTP 200 OK' : 'GAGAL: ' . $remoteError,
+'PHP Version'    => PHP_VERSION,
+'ZipArchive'     => class_exists('ZipArchive') ? 'AKTIF' : 'TIDAK AKTIF',
+'cURL'           => function_exists('curl_init') ? 'AKTIF' : 'TIDAK AKTIF',
+'allow_url_fopen'=> ini_get('allow_url_fopen') ? 'ON' : 'OFF',
+'Folder Writable'=> is_writable($rootDir) ? 'YA' : 'TIDAK',
+'HTTPS Proxy'    => $isHttps ? 'AKTIF (Cloudflare)' : 'HTTP',
+'GitHub JSON'    => $remoteMeta !== null ? 'HTTP 200 OK' : 'GAGAL: ' . $remoteError,
 ];
 $actionUrl = 'cek_update.php' . ($keyValid ? '?key=' . rawurlencode($providedKey) : '');
 ?>
@@ -205,45 +198,42 @@ $actionUrl = 'cek_update.php' . ($keyValid ? '?key=' . rawurlencode($providedKey
 <meta name="robots" content="noindex,nofollow">
 <title>RDCMC GitHub Updater</title>
 <style>
-  body{font-family:system-ui,-apple-system,sans-serif;background:#f4f5f7;color:#1f2937;margin:0;padding:16px}
-  .card{max-width:680px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  h1{font-size:1.2rem;margin:0 0 12px;color:#ea580c}
-  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:12px 0}
-  td{padding:6px 8px;border-bottom:1px solid #e5e7eb}
-  td:first-child{color:#6b7280;width:42%}
-  .ok{color:#059669;font-weight:600}.bad{color:#dc2626;font-weight:600}
-  .btn{background:#f67938;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:.95rem;font-weight:600;cursor:pointer}
-  .btn:hover{background:#ea580c}
-  .log{background:#111827;color:#e5e7eb;border-radius:8px;padding:12px;font-family:monospace;font-size:.82rem;white-space:pre-wrap;margin-top:14px}
-  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;background:#ffedd5;color:#c2410c;font-weight:600}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f5f7;color:#1f2937;margin:0;padding:16px}
+.card{max-width:680px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:1.2rem;margin:0 0 12px;color:#ea580c}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:12px 0}
+td{padding:6px 8px;border-bottom:1px solid #e5e7eb}
+td:first-child{color:#6b7280;width:42%}
+.ok{color:#059669;font-weight:600}.bad{color:#dc2626;font-weight:600}
+.btn{background:#f67938;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:.95rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#ea580c}
+.log{background:#111827;color:#e5e7eb;border-radius:8px;padding:12px;font-family:monospace;font-size:.82rem;white-space:pre-wrap;margin-top:14px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;background:#ffedd5;color:#c2410c;font-weight:600}
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>RDCMC GitHub Auto-Updater <span class="badge"><?= h(GH_USER . '/' . GH_REPO) ?></span></h1>
-
-  <table>
-    <tr><td>Versi Lokal</td><td><strong><?= h($localVersion) ?></strong></td></tr>
-    <tr><td>Versi GitHub</td><td><strong><?= h((string)($remoteMeta['version'] ?? '-')) ?></strong><?= !empty($remoteMeta['released']) ? ' (' . h((string)$remoteMeta['released']) . ')' : '' ?></td></tr>
-    <?php if (!empty($remoteMeta['changelog'])): ?>
-      <tr><td>Changelog</td><td><?= h(is_array($remoteMeta['changelog']) ? implode('; ', $remoteMeta['changelog']) : (string)$remoteMeta['changelog']) ?></td></tr>
-    <?php endif; ?>
-    <?php foreach ($envChecks as $label => $val): ?>
-      <tr>
-        <td><?= h($label) ?></td>
-        <td class="<?= (str_contains($val, 'TIDAK') || str_contains($val, 'GAGAL') || $val === 'OFF') ? 'bad' : 'ok' ?>"><?= h($val) ?></td>
-      </tr>
-    <?php endforeach; ?>
-  </table>
-
-  <form method="post" action="<?= h($actionUrl) ?>" onsubmit="return confirm('Tarik & timpa file terbaru dari GitHub? (config.php, install.php, cek_update.php, .htaccess tetap aman)');">
-    <input type="hidden" name="act" value="auto_update">
-    <button class="btn" type="submit">Update Sekarang dari GitHub</button>
-  </form>
-
-  <?php if (!empty($log)): ?>
-    <div class="log"><?= h(implode("\n", $log)) ?></div>
-  <?php endif; ?>
+<h1>RDCMC GitHub Auto-Updater <span class="badge"><?= h(GH_USER . '/' . GH_REPO) ?></span></h1>
+<table>
+<tr><td>Versi Lokal</td><td><strong><?= h($localVersion) ?></strong></td></tr>
+<tr><td>Versi GitHub</td><td><strong><?= h((string)($remoteMeta['version'] ?? '-')) ?></strong><?= !empty($remoteMeta['released']) ? ' (' . h((string)$remoteMeta['released']) . ')' : '' ?></td></tr>
+<?php if (!empty($remoteMeta['changelog'])): ?>
+<tr><td>Changelog</td><td><?= h(is_array($remoteMeta['changelog']) ? implode('; ', $remoteMeta['changelog']) : (string)$remoteMeta['changelog']) ?></td></tr>
+<?php endif; ?>
+<?php foreach ($envChecks as $label => $val): ?>
+<tr>
+<td><?= h($label) ?></td>
+<td class="<?= (str_contains($val, 'TIDAK') || str_contains($val, 'GAGAL') || $val === 'OFF') ? 'bad' : 'ok' ?>"><?= h($val) ?></td>
+</tr>
+<?php endforeach; ?>
+</table>
+<form method="post" action="<?= h($actionUrl) ?>" onsubmit="return confirm('Tarik & timpa file terbaru dari GitHub? (config.php, install.php, cek_update.php, .htaccess tetap aman)');">
+<input type="hidden" name="act" value="auto_update">
+<button class="btn" type="submit">Update Sekarang dari GitHub</button>
+</form>
+<?php if (!empty($log)): ?>
+<div class="log"><?= h(implode("\n", $log)) ?></div>
+<?php endif; ?>
 </div>
 </body>
 </html>
