@@ -77,28 +77,25 @@ $roystheaVars = [
 // Comment Form
 'posts.background.color' => 'rgba(0,0,0,0)',
 ];
-
 // Timpa dengan $settings dari DB jika tersedia
 if (isset($settings) && is_array($settings)) {
-    foreach (['site_tagline' => 'tagline', 'site_desc' => 'description', 'theme_color' => 'keycolor'] as $dbKey => $varKey) {
-        if (!empty($settings[$dbKey])) {
-            $roystheaVars[$varKey] = (string)$settings[$dbKey];
-        }
-    }
+foreach (['site_tagline' => 'tagline', 'site_desc' => 'description', 'theme_color' => 'keycolor'] as $dbKey => $varKey) {
+if (!empty($settings[$dbKey])) {
+$roystheaVars[$varKey] = (string)$settings[$dbKey];
 }
-
+}
+}
 // Definisikan $host & $scheme lebih dulu (aman Cloudflare Flexible)
 $host = $_SERVER['HTTP_HOST'] ?? 'rdcmc.my.id';
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
-    || (isset($_SERVER['HTTP_CF_VISITOR']) && strpos((string)$_SERVER['HTTP_CF_VISITOR'], '"scheme":"https"') !== false)
-    || (stripos($host, 'rdcmc.my.id') !== false); // canonical produksi selalu HTTPS
+|| (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+|| (isset($_SERVER['HTTP_CF_VISITOR']) && strpos((string)$_SERVER['HTTP_CF_VISITOR'], '"scheme":"https"') !== false)
+|| (stripos($host, 'rdcmc.my.id') !== false); // canonical produksi selalu HTTPS
 $scheme       = $isHttps ? 'https' : 'http';
 $scriptDir    = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 $assetRoot    = '/assets';
 $detectedHome = $scheme . '://' . $host . ($scriptDir !== '' ? $scriptDir : '') . '/';
 $homepageUrl  = rtrim($detectedHome, '/') . '/';
-
 // Info dasar site
 $blogTitle       = $siteTitle ?? (ucfirst(preg_replace('/\..*$/', '', preg_replace('/^www\./i', '', $host))) ?: 'RDCMC');
 $blogEncoding    = 'UTF-8';
@@ -107,50 +104,45 @@ $blogLang        = 'id';
 $blogLangDir     = 'ltr';
 $adultContent    = false;
 $bodyClass       = $bodyClass ?? 'roysthea-page';
-
 $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $cleanText = static function (string $text, int $maxLen = 158): string {
-    $plain = trim(preg_replace('/\s+/', ' ', strip_tags($text)) ?? '');
-    if ($plain === '') {
-        return '';
-    }
-    if (function_exists('mb_strlen') && mb_strlen($plain, 'UTF-8') > $maxLen) {
-        return rtrim(mb_substr($plain, 0, $maxLen - 3, 'UTF-8')) . '...';
-    }
-    if (strlen($plain) > $maxLen) {
-        return rtrim(substr($plain, 0, $maxLen - 3)) . '...';
-    }
-    return $plain;
+$plain = trim(preg_replace('/\s+/', ' ', strip_tags($text)) ?? '');
+if ($plain === '') {
+return '';
+}
+if (function_exists('mb_strlen') && mb_strlen($plain, 'UTF-8') > $maxLen) {
+return rtrim(mb_substr($plain, 0, $maxLen - 3, 'UTF-8')) . '...';
+}
+if (strlen($plain) > $maxLen) {
+return rtrim(substr($plain, 0, $maxLen - 3)) . '...';
+}
+return $plain;
 };
-
 // Helper query satu baris (aman untuk PDO & MySQLi)
 $dbFetchOne = static function (string $sql, array $params = []): ?array {
-    foreach (['pdo', 'db'] as $v) {
-        if (isset($GLOBALS[$v]) && $GLOBALS[$v] instanceof PDO) {
-            try {
-                $stmt = $GLOBALS[$v]->prepare($sql);
-                if ($stmt && $stmt->execute($params)) {
-                    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-                    return is_array($row) ? $row : null;
-                }
-            } catch (Throwable) {
-                return null;
-            }
-        }
-    }
-    return null;
+foreach (['pdo', 'db'] as $v) {
+if (isset($GLOBALS[$v]) && $GLOBALS[$v] instanceof PDO) {
+try {
+$stmt = $GLOBALS[$v]->prepare($sql);
+if ($stmt && $stmt->execute($params)) {
+$row = $stmt->fetch(PDO::FETCH_ASSOC);
+return is_array($row) ? $row : null;
+}
+} catch (Throwable) {
+return null;
+}
+}
+}
+return null;
 };
-
 // Deteksi rute aktif (?page= dan ?toko=)
 $currentPage = strtolower(trim((string)($page ?? ($_GET['page'] ?? 'home'))));
 $currentToko = strtolower(trim((string)($_GET['toko'] ?? '')));
 $slugParam   = trim((string)($_GET['slug'] ?? ''));
 $idParam     = (int)($_GET['id'] ?? 0);
-
 $isHomepage  = ($currentPage === 'home' || $currentPage === '') && $currentToko === '';
 $ogType      = 'website';
 $robotsMeta  = 'index, follow';
-
 // Default meta
 $seoTitle = $pageTitle ?? '';
 $seoDesc  = (string)($siteDesc ?? $roystheaVars['description']);
@@ -158,112 +150,104 @@ $seoUrl   = $homepageUrl;
 $seoImage = '';
 $articleMeta = null;
 $productMeta = null;
-
 // Halaman privat / akun / admin tidak boleh diindeks Google
 $noIndexPages = ['admin', 'user', 'login', 'register', 'daftar', 'masuk', 'akun', 'logout', 'checkout', 'cart'];
 if (in_array($currentPage, $noIndexPages, true)) {
-    $robotsMeta = 'noindex, nofollow';
+$robotsMeta = 'noindex, nofollow';
 }
-
 // Kamus SEO untuk kategori toko
 $tokoSeoMap = [
-    'all'         => ['Semua Produk & Layanan', 'Jelajahi layanan pulsa, paket data, e-wallet, token PLN, voucher game, BPJS, PDAM, internet, dan produk pilihan di ' . $blogTitle . '.'],
-    'digital'     => ['Produk Digital & PPOB', 'Layanan digital lengkap: pulsa semua operator, paket data, e-wallet, token PLN, voucher, dan tagihan bulanan di ' . $blogTitle . '.'],
-    'fisik'       => ['Produk Fisik & Aksesoris', 'Pilihan aksesoris dan merchandise berkualitas dengan harga bersahabat di ' . $blogTitle . '.'],
-    'pulsa'       => ['Pulsa Semua Operator', 'Isi ulang pulsa Telkomsel, Indosat, XL, Axis, Tri, dan Smartfren proses cepat dan praktis di ' . $blogTitle . '.'],
-    'data'        => ['Paket Data & Kuota Internet', 'Beli paket data dan kuota internet harian hingga bulanan untuk semua operator di ' . $blogTitle . '.'],
-    'ewallet'     => ['Top-Up E-Wallet', 'Isi saldo DANA, OVO, GoPay, ShopeePay, dan LinkAja cepat serta mudah di ' . $blogTitle . '.'],
-    'pln'         => ['Token PLN & Tagihan Listrik', 'Beli token listrik prabayar dan bayar tagihan PLN bulanan secara praktis di ' . $blogTitle . '.'],
-    'game'        => ['Top-Up Game & Diamond', 'Top-up diamond, UC, dan kredit game favorit proses cepat di ' . $blogTitle . '.'],
-    'voucher'     => ['Voucher Digital & Game', 'Pilihan voucher digital dan hiburan resmi siap pakai di ' . $blogTitle . '.'],
-    'bpjs'        => ['Bayar Tagihan BPJS', 'Cek dan bayar iuran BPJS Kesehatan secara praktis dan aman di ' . $blogTitle . '.'],
-    'pdam'        => ['Bayar Tagihan PDAM', 'Pembayaran tagihan air PDAM bulanan praktis tanpa antre di ' . $blogTitle . '.'],
-    'internet'    => ['Bayar Tagihan Internet', 'Pembayaran tagihan internet rumah dan TV kabel bulanan di ' . $blogTitle . '.'],
-    'aksesoris'   => ['Aksesoris Gadget', 'Koleksi aksesoris HP dan gadget pilihan di ' . $blogTitle . '.'],
-    'merchandise' => ['Merchandise Pilihan', 'Produk merchandise eksklusif dari ' . $blogTitle . '.'],
+'all'         => ['Semua Produk & Layanan', 'Jelajahi layanan pulsa, paket data, e-wallet, token PLN, voucher game, BPJS, PDAM, internet, dan produk pilihan di ' . $blogTitle . '.'],
+'digital'     => ['Produk Digital & PPOB', 'Layanan digital lengkap: pulsa semua operator, paket data, e-wallet, token PLN, voucher, dan tagihan bulanan di ' . $blogTitle . '.'],
+'fisik'       => ['Produk Fisik & Aksesoris', 'Pilihan aksesoris dan merchandise berkualitas dengan harga bersahabat di ' . $blogTitle . '.'],
+'pulsa'       => ['Pulsa Semua Operator', 'Isi ulang pulsa Telkomsel, Indosat, XL, Axis, Tri, dan Smartfren proses cepat dan praktis di ' . $blogTitle . '.'],
+'data'        => ['Paket Data & Kuota Internet', 'Beli paket data dan kuota internet harian hingga bulanan untuk semua operator di ' . $blogTitle . '.'],
+'ewallet'     => ['Top-Up E-Wallet', 'Isi saldo DANA, OVO, GoPay, ShopeePay, dan LinkAja cepat serta mudah di ' . $blogTitle . '.'],
+'pln'         => ['Token PLN & Tagihan Listrik', 'Beli token listrik prabayar dan bayar tagihan PLN bulanan secara praktis di ' . $blogTitle . '.'],
+'game'        => ['Top-Up Game & Diamond', 'Top-up diamond, UC, dan kredit game favorit proses cepat di ' . $blogTitle . '.'],
+'voucher'     => ['Voucher Digital & Game', 'Pilihan voucher digital dan hiburan resmi siap pakai di ' . $blogTitle . '.'],
+'bpjs'        => ['Bayar Tagihan BPJS', 'Cek dan bayar iuran BPJS Kesehatan secara praktis dan aman di ' . $blogTitle . '.'],
+'pdam'        => ['Bayar Tagihan PDAM', 'Pembayaran tagihan air PDAM bulanan praktis tanpa antre di ' . $blogTitle . '.'],
+'internet'    => ['Bayar Tagihan Internet', 'Pembayaran tagihan internet rumah dan TV kabel bulanan di ' . $blogTitle . '.'],
+'aksesoris'   => ['Aksesoris Gadget', 'Koleksi aksesoris HP dan gadget pilihan di ' . $blogTitle . '.'],
+'merchandise' => ['Merchandise Pilihan', 'Produk merchandise eksklusif dari ' . $blogTitle . '.'],
 ];
-
 if ($currentToko !== '') {
-    if ($currentToko === 'produk' && ($slugParam !== '' || $idParam > 0)) {
-        $prodRow = ($slugParam !== '')
-            ? $dbFetchOne("SELECT * FROM products WHERE slug = ? LIMIT 1", [$slugParam])
-            : $dbFetchOne("SELECT * FROM products WHERE id = ? LIMIT 1", [$idParam]);
-
-        if ($prodRow) {
-            $pName = (string)($prodRow['name'] ?? $prodRow['title'] ?? 'Produk');
-            $pDesc = $cleanText((string)($prodRow['description'] ?? $prodRow['summary'] ?? ''));
-            $seoTitle = $seoTitle ?: $pName;
-            $seoDesc  = $pDesc !== '' ? $pDesc : ('Detail dan pemesanan ' . $pName . ' di ' . $blogTitle . '.');
-            $seoUrl   = $homepageUrl . 'index.php?toko=produk&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
-            if (!empty($prodRow['image'])) {
-                $seoImage = (string)$prodRow['image'];
-            }
-            $productMeta = [
-                'name'        => $pName,
-                'description' => $seoDesc,
-                'price'       => isset($prodRow['price']) ? (float)$prodRow['price'] : (isset($prodRow['price_idr']) ? (float)$prodRow['price_idr'] : null),
-            ];
-        } else {
-            $seoTitle = $seoTitle ?: 'Detail Produk';
-            $seoUrl   = $homepageUrl . 'index.php?toko=produk&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
-        }
-    } elseif (isset($tokoSeoMap[$currentToko])) {
-        [$catTitle, $catDesc] = $tokoSeoMap[$currentToko];
-        $seoTitle = $seoTitle ?: $catTitle;
-        $seoDesc  = $catDesc;
-        $seoUrl   = $homepageUrl . 'index.php?toko=' . rawurlencode($currentToko);
-    } else {
-        $catLabel = ucwords(str_replace(['-', '_'], ' ', $currentToko));
-        $seoTitle = $seoTitle ?: $catLabel;
-        $seoDesc  = 'Pilihan produk dan layanan kategori ' . $catLabel . ' di ' . $blogTitle . '.';
-        $seoUrl   = $homepageUrl . 'index.php?toko=' . rawurlencode($currentToko);
-    }
-} elseif ($currentPage === 'blog') {
-    if ($slugParam !== '' || $idParam > 0) {
-        $postRow = ($slugParam !== '')
-            ? $dbFetchOne("SELECT * FROM posts WHERE slug = ? LIMIT 1", [$slugParam])
-            : $dbFetchOne("SELECT * FROM posts WHERE id = ? LIMIT 1", [$idParam]);
-
-        if ($postRow) {
-            $aTitle = (string)($postRow['title'] ?? 'Artikel');
-            $aDesc  = $cleanText((string)($postRow['excerpt'] ?? $postRow['summary'] ?? $postRow['content'] ?? ''));
-            $seoTitle = $seoTitle ?: $aTitle;
-            $seoDesc  = $aDesc !== '' ? $aDesc : ('Baca panduan ' . $aTitle . ' di blog ' . $blogTitle . '.');
-            $seoUrl   = $homepageUrl . 'index.php?page=blog&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
-            $ogType   = 'article';
-            if (!empty($postRow['image']) || !empty($postRow['thumbnail'])) {
-                $seoImage = (string)($postRow['image'] ?? $postRow['thumbnail']);
-            }
-            $articleMeta = [
-                'headline'      => $aTitle,
-                'description'   => $seoDesc,
-                'datePublished' => (string)($postRow['published_at'] ?? $postRow['created_at'] ?? ''),
-                'dateModified'  => (string)($postRow['updated_at'] ?? $postRow['published_at'] ?? $postRow['created_at'] ?? ''),
-            ];
-        } else {
-            $seoTitle = $seoTitle ?: 'Artikel Blog';
-            $seoUrl   = $homepageUrl . 'index.php?page=blog&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
-        }
-    } else {
-        $seoTitle = $seoTitle ?: 'Blog & Panduan Digital';
-        $seoDesc  = 'Kumpulan artikel evergreen, tips hemat pulsa & kuota, panduan PPOB, dan informasi digital terbaru di ' . $blogTitle . '.';
-        $seoUrl   = $homepageUrl . 'index.php?page=blog';
-    }
+if ($currentToko === 'produk' && ($slugParam !== '' || $idParam > 0)) {
+$prodRow = ($slugParam !== '')
+? $dbFetchOne("SELECT * FROM products WHERE slug = ? LIMIT 1", [$slugParam])
+: $dbFetchOne("SELECT * FROM products WHERE id = ? LIMIT 1", [$idParam]);
+if ($prodRow) {
+$pName = (string)($prodRow['name'] ?? $prodRow['title'] ?? 'Produk');
+$pDesc = $cleanText((string)($prodRow['description'] ?? $prodRow['summary'] ?? ''));
+$seoTitle = $seoTitle ?: $pName;
+$seoDesc  = $pDesc !== '' ? $pDesc : ('Detail dan pemesanan ' . $pName . ' di ' . $blogTitle . '.');
+$seoUrl   = $homepageUrl . 'index.php?toko=produk&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
+if (!empty($prodRow['image'])) {
+$seoImage = (string)$prodRow['image'];
 }
-
+$productMeta = [
+'name'        => $pName,
+'description' => $seoDesc,
+'price'       => isset($prodRow['price']) ? (float)$prodRow['price'] : (isset($prodRow['price_idr']) ? (float)$prodRow['price_idr'] : null),
+];
+} else {
+$seoTitle = $seoTitle ?: 'Detail Produk';
+$seoUrl   = $homepageUrl . 'index.php?toko=produk&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
+}
+} elseif (isset($tokoSeoMap[$currentToko])) {
+[$catTitle, $catDesc] = $tokoSeoMap[$currentToko];
+$seoTitle = $seoTitle ?: $catTitle;
+$seoDesc  = $catDesc;
+$seoUrl   = $homepageUrl . 'index.php?toko=' . rawurlencode($currentToko);
+} else {
+$catLabel = ucwords(str_replace(['-', '_'], ' ', $currentToko));
+$seoTitle = $seoTitle ?: $catLabel;
+$seoDesc  = 'Pilihan produk dan layanan kategori ' . $catLabel . ' di ' . $blogTitle . '.';
+$seoUrl   = $homepageUrl . 'index.php?toko=' . rawurlencode($currentToko);
+}
+} elseif ($currentPage === 'blog') {
+if ($slugParam !== '' || $idParam > 0) {
+$postRow = ($slugParam !== '')
+? $dbFetchOne("SELECT * FROM posts WHERE slug = ? LIMIT 1", [$slugParam])
+: $dbFetchOne("SELECT * FROM posts WHERE id = ? LIMIT 1", [$idParam]);
+if ($postRow) {
+$aTitle = (string)($postRow['title'] ?? 'Artikel');
+$aDesc  = $cleanText((string)($postRow['excerpt'] ?? $postRow['summary'] ?? $postRow['content'] ?? ''));
+$seoTitle = $seoTitle ?: $aTitle;
+$seoDesc  = $aDesc !== '' ? $aDesc : ('Baca panduan ' . $aTitle . ' di blog ' . $blogTitle . '.');
+$seoUrl   = $homepageUrl . 'index.php?page=blog&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);$ogType   = 'article';
+if (!empty($postRow['image']) || !empty($postRow['thumbnail'])) {
+$seoImage = (string)($postRow['image'] ?? $postRow['thumbnail']);
+}
+$articleMeta = [
+'headline'      => $aTitle,
+'description'   => $seoDesc,
+'datePublished' => (string)($postRow['published_at'] ?? $postRow['created_at'] ?? ''),
+'dateModified'  => (string)($postRow['updated_at'] ?? $postRow['published_at'] ?? $postRow['created_at'] ?? ''),
+];
+} else {
+$seoTitle = $seoTitle ?: 'Artikel Blog';
+$seoUrl   = $homepageUrl . 'index.php?page=blog&' . ($slugParam !== '' ? 'slug=' . rawurlencode($slugParam) : 'id=' . $idParam);
+}
+} else {
+$seoTitle = $seoTitle ?: 'Blog & Panduan Digital';
+$seoDesc  = 'Kumpulan artikel evergreen, tips hemat pulsa & kuota, panduan PPOB, dan informasi digital terbaru di ' . $blogTitle . '.';
+$seoUrl   = $homepageUrl . 'index.php?page=blog';
+}
+}
 $canonicalUrl = !empty($canonicalUrl) ? $canonicalUrl : $seoUrl;
 $pageName     = $seoTitle;
 $viewTitle    = $pageName !== '' ? $pageName : $blogTitle;
-
 $metaTitle = $isHomepage
-    ? $blogTitle . ($roystheaVars['tagline'] !== '' ? $roystheaVars['separator'] . $roystheaVars['tagline'] : '')
-    : ($pageName !== '' ? $pageName . $roystheaVars['separator'] . $blogTitle : $blogTitle);
+? $blogTitle . ($roystheaVars['tagline'] !== '' ? $roystheaVars['separator'] . $roystheaVars['tagline'] : '')
+: ($pageName !== '' ? $pageName . $roystheaVars['separator'] . $blogTitle : $blogTitle);
 $metaDesc   = $cleanText($seoDesc !== '' ? $seoDesc : $roystheaVars['description']);
 $metaImage  = trim($seoImage !== '' ? $seoImage : $roystheaVars['cover']);
 if ($metaImage === '' || $metaImage === 'Cover') {
-    $metaImage = $homepageUrl . 'assets/icons/rd.png';
+$metaImage = $homepageUrl . 'assets/icons/rd.png';
 } elseif (!preg_match('#^https?://#i', $metaImage)) {
-    $metaImage = $homepageUrl . ltrim($metaImage, '/');
+$metaImage = $homepageUrl . ltrim($metaImage, '/');
 }
 $favicon    = trim($roystheaVars['favicon']);
 $hasFavicon = ($favicon !== '' && $favicon !== 'Favicon ico');
@@ -323,60 +307,60 @@ document.documentElement.classList.add('dark-mode');
 <!-- Schema.org JSON-LD -->
 <?php if ($isHomepage): ?>
 <script type="application/ld+json"><?= json_encode([
-    '@context'        => 'https://schema.org',
-    '@type'           => 'WebSite',
-    'url'             => $homepageUrl,
-    'name'            => $blogTitle,
-    'description'     => $metaDesc,
-    'potentialAction' => [
-        '@type'       => 'SearchAction',
-        'target'      => $homepageUrl . 'index.php?toko=all&q={search_term_string}',
-        'query-input' => 'required name=search_term_string',
-    ],
+'@context'        => 'https://schema.org',
+'@type'           => 'WebSite',
+'url'             => $homepageUrl,
+'name'            => $blogTitle,
+'description'     => $metaDesc,
+'potentialAction' => [
+'@type'       => 'SearchAction',
+'target'      => $homepageUrl . 'index.php?toko=all&q={search_term_string}',
+'query-input' => 'required name=search_term_string',
+],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php elseif ($articleMeta !== null): ?>
 <?php
-    $artSchema = [
-        '@context'         => 'https://schema.org',
-        '@type'            => 'Article',
-        'headline'         => $articleMeta['headline'],
-        'description'      => $articleMeta['description'],
-        'image'            => [$metaImage],
-        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonicalUrl],
-        'author'           => ['@type' => 'Organization', 'name' => $blogTitle],
-        'publisher'        => [
-            '@type' => 'Organization',
-            'name'  => $blogTitle,
-            'logo'  => ['@type' => 'ImageObject', 'url' => $homepageUrl . 'assets/icons/rd.png'],
-        ],
-    ];
-    if ($articleMeta['datePublished'] !== '') {
-        $artSchema['datePublished'] = $articleMeta['datePublished'];
-    }
-    if ($articleMeta['dateModified'] !== '') {
-        $artSchema['dateModified'] = $articleMeta['dateModified'];
-    }
+$artSchema = [
+'@context'         => 'https://schema.org',
+'@type'            => 'Article',
+'headline'         => $articleMeta['headline'],
+'description'      => $articleMeta['description'],
+'image'            => [$metaImage],
+'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonicalUrl],
+'author'           => ['@type' => 'Organization', 'name' => $blogTitle],
+'publisher'        => [
+'@type' => 'Organization',
+'name'  => $blogTitle,
+'logo'  => ['@type' => 'ImageObject', 'url' => $homepageUrl . 'assets/icons/rd.png'],
+],
+];
+if ($articleMeta['datePublished'] !== '') {
+$artSchema['datePublished'] = $articleMeta['datePublished'];
+}
+if ($articleMeta['dateModified'] !== '') {
+$artSchema['dateModified'] = $articleMeta['dateModified'];
+}
 ?>
 <script type="application/ld+json"><?= json_encode($artSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php elseif ($productMeta !== null): ?>
 <?php
-    $prodSchema = [
-        '@context'    => 'https://schema.org',
-        '@type'       => 'Product',
-        'name'        => $productMeta['name'],
-        'description' => $productMeta['description'],
-        'image'       => [$metaImage],
-        'url'         => $canonicalUrl,
-    ];
-    if ($productMeta['price'] !== null && $productMeta['price'] > 0) {
-        $prodSchema['offers'] = [
-            '@type'         => 'Offer',
-            'priceCurrency' => 'IDR',
-            'price'         => $productMeta['price'],
-            'availability'  => 'https://schema.org/InStock',
-            'url'           => $canonicalUrl,
-        ];
-    }
+$prodSchema = [
+'@context'    => 'https://schema.org',
+'@type'       => 'Product',
+'name'        => $productMeta['name'],
+'description' => $productMeta['description'],
+'image'       => [$metaImage],
+'url'         => $canonicalUrl,
+];
+if ($productMeta['price'] !== null && $productMeta['price'] > 0) {
+$prodSchema['offers'] = [
+'@type'         => 'Offer',
+'priceCurrency' => 'IDR',
+'price'         => $productMeta['price'],
+'availability'  => 'https://schema.org/InStock',
+'url'           => $canonicalUrl,
+];
+}
 ?>
 <script type="application/ld+json"><?= json_encode($prodSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endif; ?>
@@ -384,11 +368,10 @@ document.documentElement.classList.add('dark-mode');
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" media="print" onload="if(media!='all')media='all'"/>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"/></noscript>
 <script src="https://cdn.jsdelivr.net/gh/fontawesome-icon/icon@main/new.js" defer></script>
-<!-- CSS Utama (berurutan: root -> skin -> style -> extra) -->
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/root.css?v=20261228"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/roysthea-skin.css?v=20261228"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/style.css?v=20261228"/>
-<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/extra.css?v=20261228"/> 
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/root.css?v=<?= @filemtime(dirname(__DIR__) . '/assets/css/root.css') ?: time() ?>"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/roysthea-skin.css?v=<?= @filemtime(dirname(__DIR__) . '/assets/css/roysthea-skin.css') ?: time() ?>"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/style.css?v=<?= @filemtime(dirname(__DIR__) . '/assets/css/style.css') ?: time() ?>"/>
+<link rel="stylesheet" href="<?= $h($assetRoot) ?>/css/extra.css?v=<?= @filemtime(dirname(__DIR__) . '/assets/css/extra.css') ?: time() ?>"/>
 </head>
 <body class="d-block <?= $h($bodyClass) ?>">
 <script>
